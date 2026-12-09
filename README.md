@@ -2,7 +2,7 @@
 
 [访问主页](https://scallion7.github.io/)
 
-首页展示个人介绍。顶部导航连接[个人项目](https://scallion7.github.io/projects/)、[个人笔记](https://scallion7.github.io/notes/)和[友情链接](https://scallion7.github.io/links/)。网站通过 GitHub Pages 从 `main` 分支根目录发布。
+首页展示个人介绍。顶部导航连接[个人项目](https://scallion7.github.io/projects/)、[个人随笔](https://scallion7.github.io/notes/)和[友情链接](https://scallion7.github.io/links/)。网站通过 GitHub Pages 从 `main` 分支根目录发布。
 
 ## 修改内容
 
@@ -10,7 +10,7 @@
 | --- | --- |
 | 首页介绍与封面 | [index.html](index.html) |
 | 项目列表与详情 | [projects/index.html](projects/index.html) 和 [projects](projects/) 下各项目目录中的 `index.html` |
-| 笔记目录与正文 | [notes/index.html](notes/index.html)，每篇用独立的 `id` 生成分享链接 |
+| 个人随笔 | [notes/index.html](notes/index.html) |
 | 友链名录 | [links/index.html](links/index.html) |
 | 全站样式 | [styles.css](styles.css) |
 

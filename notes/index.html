@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f9f5">
-  <title>个人笔记 · scallion7</title>
-  <meta name="description" content="关于退款对账、资源调度基线和一次浏览器脚本实践的三篇短笔记。">
+  <title>个人随笔 · scallion7</title>
+  <meta name="description" content="scallion7 的个人随笔栏目。">
   <link rel="canonical" href="https://scallion7.github.io/notes/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="个人笔记 · scallion7">
-  <meta property="og:description" content="关于退款对账、资源调度基线和一次浏览器脚本实践的三篇短笔记。">
+  <meta property="og:title" content="个人随笔 · scallion7">
+  <meta property="og:description" content="scallion7 的个人随笔栏目。">
   <meta property="og:url" content="https://scallion7.github.io/notes/">
   <meta property="og:image" content="https://scallion7.github.io/assets/scallion-glass.jpg">
   <meta property="og:image:alt" content="由三片葱叶般的绿色玻璃组成的雕塑">
@@ -31,47 +31,14 @@
       <nav class="main-nav" aria-label="主导航">
         <a href="/">首页</a>
         <a href="/projects/">个人项目</a>
-        <a href="/notes/" aria-current="page">个人笔记</a>
+        <a href="/notes/" aria-current="page">个人随笔</a>
         <a href="/links/">友情链接</a>
       </nav>
     </div>
   </header>
 
   <main id="main" class="container inner-page" tabindex="-1">
-    <header class="page-head"><h1>个人笔记</h1></header>
-    <div class="notebook">
-      <nav class="note-index" aria-label="笔记目录">
-        <p>篇目</p>
-        <a href="#refund-receipt">退款回执丢失之后</a>
-        <a href="#resource-baselines">把三种策略放在同一批负载上</a>
-        <a href="#course-selection">一次选课中的小工具</a>
-      </nav>
-      <div class="entries">
-        <article class="entry" id="refund-receipt" aria-labelledby="refund-receipt-title">
-          <p class="entry-project"><a href="/projects/aftersales-agent/">AfterSales Agent</a></p>
-          <h2 id="refund-receipt-title"><a href="#refund-receipt">退款回执丢失之后</a></h2>
-          <p>如果供应方已经受理退款，但响应在途中丢了，本地就只知道请求超时。此时换个请求号重试，可能会让同一笔退款被处理两次。</p>
-          <p>同一笔退款保留同一个业务键。收到不完整的回执时，系统会先向供应方查单，再决定下一步。在本地 PostgreSQL 并发测试中，同一退款的 10 次回调只有 1 次生效。</p>
-          <a class="text-link entry-source" href="https://github.com/scallion7/aftersales-agent/blob/main/docs/evidence/agent-boundaries-20261118/postgres.json">并发测试记录</a>
-        </article>
-
-        <article class="entry" id="resource-baselines" aria-labelledby="resource-baselines-title">
-          <p class="entry-project"><a href="/projects/compute-orchestration-lab/">智算编排实验台</a></p>
-          <h2 id="resource-baselines-title"><a href="#resource-baselines">把三种策略放在同一批负载上</a></h2>
-          <p>用固定随机种子比较 DQN、固定配额和阈值规则。在这组合成负载上，阈值规则的平均累计奖励最高。仓库保留了负载、种子和逐项结果，可以重跑比较。</p>
-          <p>阈值规则平均分配了容量的 44.90%，固定配额分配了 40.90%。看奖励曲线时，我也会对照这两个数字，看看每种策略用了多少资源。</p>
-          <a class="text-link entry-source" href="https://github.com/scallion7/compute-orchestration-lab/blob/main/docs/BENCHMARKS.md">基线实验结果</a>
-        </article>
-
-        <article class="entry" id="course-selection" aria-labelledby="course-selection-title">
-          <p class="entry-project"><a href="/projects/bupt-course-helper/">北邮选课助手</a></p>
-          <h2 id="course-selection-title"><a href="#course-selection">一次选课中的小工具</a></h2>
-          <p>课程编号出现在列表里，真正的“选”按钮在班级选择窗口里。我把这两步分开处理，让脚本先匹配目标课程，再等待窗口载入。</p>
-          <p>2025 年秋，我在 Edge 和 Tampermonkey 下试过这个脚本。它在点击选课按钮后停止刷新，最终结果由使用者在教务页面核对。</p>
-          <a class="text-link entry-source" href="https://github.com/scallion7/bupt-course-helper#readme">脚本说明</a>
-        </article>
-      </div>
-    </div>
+    <header class="page-head"><h1>个人随笔</h1></header>
   </main>
 
   <footer class="site-footer">
@@ -79,7 +46,6 @@
       <a href="/" lang="en">scallion7.github.io</a>
       <div class="footer-links">
         <a href="https://github.com/scallion7" lang="en">GitHub</a>
-        <a href="#top">返回顶部</a>
       </div>
     </div>
   </footer>
