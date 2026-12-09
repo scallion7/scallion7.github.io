@@ -1,0 +1,22 @@
+# scallion7 的个人主页
+
+[访问主页](https://scallion7.github.io/)
+
+个人介绍、开源项目、在线演示与实验记录。页面使用原生 HTML 和 CSS，通过 GitHub Pages 从 `main` 分支根目录发布。
+
+## 修改内容
+
+编辑 [index.html](index.html) 更新项目、笔记和链接，在 [styles.css](styles.css) 调整版式。提交到 `main` 后，GitHub Pages 会重新发布。可在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 预览。
+
+## 素材
+
+项目界面截图分别来自 [AfterSales Agent](https://github.com/scallion7/aftersales-agent/tree/main/docs/assets) 和[智算编排实验台](https://github.com/scallion7/compute-orchestration-lab/tree/main/docs/images)。Instrument Serif 字体随站点托管，授权见 [SIL Open Font License](assets/fonts/InstrumentSerif-OFL.txt)。
+
+[封面图](assets/scallion-glass.jpg)使用内置 ImageGen 生成。
+
+<details>
+<summary>封面图提示词</summary>
+
+Use case: product-mockup. A photographic hero artwork for scallion7, a minimalist software engineering portfolio. A single studio art object made of three long, slender nested ribbons of translucent deep green optical glass, inspired by the folded hollow blades of a scallion leaf. The glass blades rise diagonally from a shared flattened base at the lower left toward the upper right, some curl and overlap, with precise exposed cut edges and delicate parallel ridges, like a botanical specimen engineered in glass. Product photograph, slightly elevated three-quarter angle, polished editorial art direction. Muted pale gray-green seamless matte backdrop and table, directional daylight from the upper left, realistic green refractions and a long quiet shadow. Strong physical depth, crisp cut edges and restrained contrast. The whole sculptural object visible with breathing room at all edges. Landscape 4:3 composition, centered, lush dark jade core. Only the object and its contact shadow. No typography, numerals, logos, people, vase, paper labels or other props.
+
+</details>
