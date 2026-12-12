@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafbf6">
   <title>个人项目 · scallion7</title>
-  <meta name="description" content="scallion7 的个人项目，涵盖模型工具调用评测、金融量化、售后智能体、计算调度和浏览器工具。">
+  <meta name="description" content="scallion7 的个人项目，涵盖垃圾消息识别、模型工具调用评测、金融量化、售后智能体、计算调度和浏览器工具。">
   <link rel="canonical" href="https://scallion7.github.io/projects/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="个人项目 · scallion7">
-  <meta property="og:description" content="scallion7 的个人项目，涵盖模型工具调用评测、金融量化、售后智能体、计算调度和浏览器工具。">
+  <meta property="og:description" content="scallion7 的个人项目，涵盖垃圾消息识别、模型工具调用评测、金融量化、售后智能体、计算调度和浏览器工具。">
   <meta property="og:url" content="https://scallion7.github.io/projects/">
   <meta property="og:image" content="https://scallion7.github.io/assets/scallion-glass.jpg">
   <meta property="og:image:alt" content="由三片葱叶般的绿色玻璃组成的雕塑">
@@ -19,7 +19,7 @@
   <link rel="icon" type="image/png" href="/assets/mark.png">
   <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/InstrumentSerif-Regular.ttf" crossorigin>
   <script src="/site.js?v=1"></script>
-  <link rel="stylesheet" href="/styles.css?v=4">
+  <link rel="stylesheet" href="/styles.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -45,6 +45,19 @@
       <a class="text-link" href="https://github.com/scallion7?tab=repositories">全部仓库</a>
     </header>
     <div class="project-list">
+      <article class="project">
+        <p class="project-kind">内容风控</p>
+        <div class="project-body">
+          <h2><a href="/projects/jev-inspired-spam-triage/">异常消息决策流水线</a></h2>
+          <p>用 Qwen3.5 识别短信和视频留言中的垃圾信息，并决定放行、复核或隔离。在同一批短信上比较三种模型的准确率和响应时间。</p>
+          <p class="stack">Python <span aria-hidden="true">·</span> Qwen3.5 <span aria-hidden="true">·</span> LoRA <span aria-hidden="true">·</span> CUDA</p>
+        </div>
+        <div class="project-links">
+          <a class="text-link" href="/projects/jev-inspired-spam-triage/" aria-label="阅读异常消息决策流水线的项目详情">项目详情</a>
+          <a href="https://github.com/scallion7/jev-inspired-spam-triage">查看源码</a>
+        </div>
+      </article>
+
       <article class="project">
         <p class="project-kind">模型评测</p>
         <div class="project-body">
