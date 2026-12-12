@@ -4,7 +4,13 @@
 
 首页展示个人介绍，支持中英文切换。顶部导航连接[个人项目](https://scallion7.github.io/projects/)、[个人随笔](https://scallion7.github.io/notes/)和[友情链接](https://scallion7.github.io/links/)。网站通过 GitHub Pages 从 `main` 分支根目录发布。
 
-全站默认跟随系统的明暗模式。右上角可切换主题，首页右下角可暂停光影。浏览器会记住这两项选择和首页语言。系统启用“减少动态效果”后，页面会停用动画。禁用 JavaScript 时，首页同时显示两段介绍。
+全站默认跟随系统的明暗模式。浏览器会记住手动选择的主题和首页语言。禁用 JavaScript 时，首页同时显示两段介绍。
+
+## 页面动效
+
+首页的玻璃光影、项目页的波形、随笔页的湖上纸船和友链页的星轨会自动播放。圆形按钮可暂停和继续当前页的循环动画。刷新或重新进入页面后会恢复播放，切到后台时会暂停。系统启用“减少动态效果”后，网站会显示静态画面并隐藏播放控件。
+
+项目列表随滚动逐项显示。在支持跨文档视图过渡的浏览器里，项目标题还会从列表平滑移到详情页。
 
 ## 修改内容
 
@@ -12,10 +18,11 @@
 | --- | --- |
 | 首页介绍与封面 | [index.html](index.html) |
 | 首页布局与动画 | [home.css](home.css) |
-| 明暗模式、首页语言与光影交互 | [site.js](site.js) |
+| 明暗模式、首页语言与动画控制 | [site.js](site.js) |
 | 项目列表与详情 | [projects/index.html](projects/index.html) 和 [projects](projects/) 下各项目目录中的 `index.html` |
-| 个人随笔 | [notes/index.html](notes/index.html) |
-| 友链名录 | [links/index.html](links/index.html) |
+| 波形、列表和详情页动画 | [projects/projects.css](projects/projects.css) |
+| 个人随笔与山水动画 | [notes/index.html](notes/index.html) 和 [notes/scene.css](notes/scene.css) |
+| 友链名录与星轨动画 | [links/index.html](links/index.html) 和 [links/scene.css](links/scene.css) |
 | 全站样式 | [styles.css](styles.css) |
 
 可在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 预览。提交到 `main` 后，GitHub Pages 会重新发布。

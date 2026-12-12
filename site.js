@@ -43,25 +43,52 @@
     }
     const rect = themeButton.getBoundingClientRect();
     root.style.setProperty("--origin", (rect.x + rect.width / 2) + "px " + (rect.y + rect.height / 2) + "px");
-    document.startViewTransition(applyTheme);
+    root.classList.add("theme-switching");
+    document.startViewTransition(applyTheme).finished.finally(() => {
+      root.classList.remove("theme-switching");
+    });
   });
 
-  function setupHome() {
-    const motion = document.querySelector(".motion-toggle");
+  // A pause belongs to this visit. Returning via the back/forward cache is a new visit.
+  function setupMotion(scene) {
+    const motion = document.createElement("button");
+    motion.className = "motion-toggle";
+    motion.type = "button";
+    motion.innerHTML = `
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="21" cy="21" r="19" opacity=".22"/>
+        <circle class="timer" cx="21" cy="21" r="19" pathLength="100" transform="rotate(-90 21 21)"/>
+        <path class="pause" d="M18 16v10m6-10v10" stroke-width="2"/>
+        <path class="play" d="M18 15l9 6-9 6z" fill="currentColor"/>
+      </svg>`;
+    scene.append(motion);
+
+    function setPaused(paused) {
+      root.dataset.paused = String(paused);
+      const label = root.lang === "en"
+        ? (paused ? "Play animation" : "Pause animation")
+        : (paused ? "播放动画" : "暂停动画");
+      motion.setAttribute("aria-label", label);
+      motion.title = label;
+    }
+    setPaused(false);
+    motion.addEventListener("click", () => setPaused(root.dataset.paused !== "true"));
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) setPaused(false);
+    });
+    const syncVisibility = () => root.toggleAttribute("data-background", document.hidden);
+    document.addEventListener("visibilitychange", syncVisibility);
+    syncVisibility();
+    return () => setPaused(root.dataset.paused === "true");
+  }
+
+  function setupHome(updateMotion) {
     const art = document.querySelector(".hero-art");
     const glint = art.querySelector(".glint");
     const languages = document.querySelectorAll("[data-lang]");
     const links = document.querySelectorAll("[data-en]");
     for (const link of links) link.dataset.zh = link.textContent;
 
-    const updateMotion = () => {
-      const paused = root.dataset.paused === "true";
-      const label = root.lang === "en"
-        ? (paused ? "Play reflections" : "Pause reflections")
-        : (paused ? "播放光影" : "暂停光影");
-      motion.setAttribute("aria-label", label);
-      motion.title = label;
-    };
     function setLanguage(lang) {
       const en = lang === "en";
       root.lang = en ? "en" : "zh-CN";
@@ -75,7 +102,6 @@
       themeButton.setAttribute("aria-label", en ? "Dark mode" : "深色模式");
       updateMotion();
     }
-    root.dataset.paused = String(read("paused") === "true");
     setLanguage(read("language"));
     for (const button of languages) {
       button.addEventListener("click", () => {
@@ -85,11 +111,6 @@
         save("language", root.lang);
       });
     }
-    motion.addEventListener("click", () => {
-      root.dataset.paused = String(root.dataset.paused !== "true");
-      save("paused", root.dataset.paused);
-      updateMotion();
-    });
 
     // Map the pointer to the artwork only. No animation loop runs in JavaScript.
     function illuminate(event) {
@@ -116,6 +137,47 @@
   document.addEventListener("DOMContentLoaded", () => {
     themeButton.setAttribute("aria-label", "深色模式");
     document.querySelector(".site-tools").append(themeButton);
-    if (document.body.classList.contains("home")) setupHome();
+    const scene = document.querySelector("[data-ambient]");
+    if (scene) {
+      const updateMotion = setupMotion(scene);
+      if (document.body.classList.contains("home")) setupHome(updateMotion);
+    }
+    if (document.querySelector(".project-list")) revealProjects();
   });
+
+  function revealProjects() {
+    if (reduced.matches || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      let order = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        entry.target.style.setProperty("--delay", 75 * order++ + "ms");
+        entry.target.classList.add("arrive");
+      }
+    });
+    for (const project of document.querySelectorAll(".project")) observer.observe(project);
+    document.querySelector(".project-list").addEventListener("focusin", event => {
+      const project = event.target.closest(".project");
+      if (!project) return;
+      observer.unobserve(project);
+      project.classList.remove("arrive");
+    });
+  }
+
+  // Only the clicked project's title travels between the list and the case page.
+  function shareTitle(transition, otherUrl) {
+    if (!transition || !otherUrl || reduced.matches) return;
+    const path = new URL(otherUrl).pathname;
+    const title = path === "/projects/"
+      ? document.querySelector(".case-head h1")
+      : [...document.querySelectorAll(".project h2 a")].find(a => a.pathname === path)?.parentElement;
+    if (!title) return;
+    // Keep the normal entrance from restarting after the transition ends.
+    title.closest(".project, h1").classList.add("shared");
+    title.classList.add("travel");
+    transition.finished.finally(() => title.classList.remove("travel"));
+  }
+  window.addEventListener("pageswap", e => shareTitle(e.viewTransition, e.activation?.entry?.url));
+  window.addEventListener("pagereveal", e => shareTitle(e.viewTransition, window.navigation?.activation?.from?.url));
 })();

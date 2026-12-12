@@ -18,8 +18,9 @@
   <meta property="og:image:height" content="1086">
   <link rel="icon" type="image/png" href="/assets/mark.png">
   <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/InstrumentSerif-Regular.ttf" crossorigin>
-  <script src="/site.js?v=1"></script>
-  <link rel="stylesheet" href="/styles.css?v=4">
+  <script src="/site.js?v=2"></script>
+  <link rel="stylesheet" href="/styles.css?v=6">
+  <link rel="stylesheet" href="/notes/scene.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -39,8 +40,82 @@
     </div>
   </header>
 
-  <main id="main" class="container inner-page" tabindex="-1">
+  <main id="main" class="container inner-page illustrated" tabindex="-1">
     <header class="page-head"><h1>个人随笔</h1></header>
+    <div class="scene lake" data-ambient>
+      <svg class="motion-art" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="ink" x2="0%" y2="100%">
+            <stop stop-color="currentColor"/>
+            <stop offset=".58" stop-color="currentColor" stop-opacity=".52"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="dawn" x2="0%" y2="100%">
+            <stop stop-color="#de8d59"/>
+            <stop offset="1" stop-color="#efb77e" stop-opacity=".42"/>
+          </linearGradient>
+          <radialGradient id="horizon">
+            <stop stop-color="#efb77e" stop-opacity=".22"/>
+            <stop offset="1" stop-color="#efb77e" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="grain" x="-4%" y="-10%" width="108%" height="120%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency=".055 .028" numOctaves="4" seed="13" result="paper"/>
+            <feDisplacementMap in="SourceGraphic" in2="paper" scale="18" xChannelSelector="R" yChannelSelector="B"/>
+          </filter>
+          <path id="pine" d="M0 0 1-30 3-36 2-21 6-28 4-19 9-13 3-15 13-6 3-9 2 0ZM1-6-11-4-4-10-8-9-2-17-5-16 1-26Z"/>
+          <path id="bird" d="M-14-5Q-5-6 0-1Q6-9 15-8Q4-5 0 2Q-5-4-14-5Z"/>
+          <g id="folds">
+            <path fill="#8fb8a7" d="M-34-14 0-49 33-13 0-6Z"/>
+            <path fill="#497b6d" d="M0-49 33-13 0-7Z"/>
+            <path fill="#e1eddb" d="M-34-14 0-49-14-11Z"/>
+            <path fill="#528978" d="M-57-25 30 0H-29Z"/>
+            <path fill="#235543" d="M-30 0 57-25 28 0Z"/>
+            <path fill="#95bca4" d="M-30 0 57-25 0-4Z"/>
+            <path fill="none" stroke="#f2f7da" stroke-width="1.4" d="M-57-25 0-9 57-25"/>
+          </g>
+        </defs>
+        <ellipse cx="585" cy="150" rx="285" ry="175" fill="url(#horizon)"/>
+        <circle class="sunrise" cx="585" cy="140" r="49" fill="url(#dawn)"/>
+        <g fill="url(#ink)" filter="url(#grain)">
+          <path opacity=".22" d="M-10 183 96 99 184 136 258 78 285 96 339 77 372 102 390 95 461 139 484 130 558 172 610 158 665 167 757 123 783 133 863 77 896 98 920 82 1020 108 1130 26 1210 95V260H-10Z"/>
+          <path opacity=".34" d="M-10 130 68 100 120 141 172 108 230 159 302 124 370 165 443 146 508 175 562 189 591 186 632 203 719 164 739 173 809 123 837 129 898 89 979 166 1028 140 1109 165 1210 119V282H-10Z"/>
+          <path opacity=".5" d="M-10 93 63 55 111 93 171 120 201 153 242 141 274 175 315 172 358 194 401 187 453 208 505 212 616 253 691 228 725 219 785 181 815 185 829 179 880 158 958 194 991 169 1042 144 1116 74 1210 99V286H-10Z"/>
+          <path opacity=".77" d="M-10 166 76 131 118 158 190 171 218 188 238 181 284 197 339 208 402 229 455 236 549 273 661 278 745 256 770 243 828 214 861 224 910 190 928 198 965 167 1027 158 1088 110 1140 132 1210 124V297H-10Z"/>
+        </g>
+        <g class="mist" fill="var(--paper)" opacity=".58">
+          <path d="M190 210Q332 188 526 219Q338 204 190 210ZM430 161Q556 146 743 164Q590 158 430 161ZM668 223Q869 185 1073 203Q855 199 668 223Z"/>
+        </g>
+        <g class="flock" fill="currentColor">
+          <g transform="translate(467 93) rotate(-8)"><use class="wing" href="#bird"/></g>
+          <g transform="translate(433 112) scale(.64)"><use class="wing" href="#bird"/></g>
+          <g transform="translate(504 85) scale(.48)"><use class="wing" href="#bird"/></g>
+        </g>
+        <path d="M-4 283Q525 268 1204 283V426H-4Z" fill="url(#ink)" opacity=".095"/>
+        <g fill="currentColor">
+          <path opacity=".48" d="M0 194Q95 178 175 222T330 247L467 280H0ZM1200 190Q1132 176 1052 219T922 241L782 279H1200Z"/>
+          <path d="M0 229Q74 214 149 246T263 273L393 283H0ZM1200 231Q1134 203 1046 250T890 283H1200Z"/>
+          <g transform="translate(106 231)"><use href="#pine" transform="translate(0 8) scale(1.5)"/><use href="#pine" x="22" y="14"/><use href="#pine" x="-24" y="4"/></g>
+          <g transform="translate(1062 246)"><use href="#pine" transform="scale(1.3)"/><use href="#pine" x="19" y="-8"/><use href="#pine" x="-15" y="6"/><use href="#pine" transform="translate(-40 14) scale(.63)"/></g>
+        </g>
+        <g fill="none" stroke-linecap="round">
+          <g stroke="currentColor" opacity=".28">
+            <path d="M18 287h355m-292 9h147m72 3h31m19 8h78m-193 22h89m-63 13h9m91 11h33M827 285h359m-291 9h165m-240 11h91m-150 23h73m28-2h156m-144 27h49"/>
+            <path class="ripples" d="M180 316h159m29 7h58m-70-36h153m-99 63h96m-127 19h76m291-66h85m-25 36h172m-260 33h92m27 2h18m97-66h183"/>
+          </g>
+          <path class="shimmer" stroke="#db9a66" opacity=".6" stroke-width="1.6" d="M568 286h32m-42 5h52m-31 5h17m-45 6h52m-51 7h32m-17 10h26m-55 14h17m2 11h50m-62 14h64m-34 15h20"/>
+        </g>
+        <g transform="translate(632 327)">
+          <g class="boat">
+            <g fill="none" stroke="currentColor">
+              <ellipse rx="94" ry="6" opacity=".25"/>
+              <ellipse class="wake" rx="100" ry="9" opacity=".18"/>
+            </g>
+            <g class="rock"><use href="#folds"/></g>
+            <use href="#folds" transform="scale(1 -.45)" opacity=".13"/>
+          </g>
+        </g>
+      </svg>
+    </div>
   </main>
 
   <footer class="site-footer">

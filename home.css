@@ -1,6 +1,6 @@
 .home {
   --haze: #dce8d6;
-  --cycle: 10s;
+  --cycle: 7.2s;
   --header: clamp(4.75rem, 7.2vw, 6.5rem);
   --gutter: min(6.4vw, 6rem);
   background: radial-gradient(ellipse 74% 105% at 96% 58%, var(--haze), transparent 96%), var(--paper);
@@ -15,7 +15,7 @@
   width: min(100%, 96rem);
   margin: 0 auto;
 }
-.language, .motion-toggle, .reflections { display: none; }
+.language, .reflections { display: none; }
 .js .language { display: flex; align-items: center; font-size: .875rem; color: var(--quiet); }
 .language span { opacity: .5; }
 .language button { min-width: 2.75rem; min-height: 2.75rem; }
@@ -80,18 +80,9 @@ html:not(.js) .intro[lang="en"] { margin-top: 1em; }
   mix-blend-mode: screen;
 }
 .motion-toggle {
-  position: absolute;
   bottom: clamp(1.25rem, 4.5svh, 3.25rem);
   right: var(--gutter);
-  width: 2.75rem;
-  height: 2.75rem;
-  place-items: center;
-  color: var(--quiet);
-  border-radius: 50%;
 }
-.motion-toggle:hover { color: var(--forest); }
-.play, [data-paused="true"] .pause { display: none; }
-[data-paused="true"] .play { display: block; }
 
 @media (min-width: 741px) and (max-height: 53vw) {
   .hero { padding-bottom: 2.75rem; }
@@ -107,19 +98,24 @@ html:not(.js) .intro[lang="en"] { margin-top: 1em; }
 @media (max-width: 740px) {
   .home { background: radial-gradient(ellipse 112% 58% at 90% 95%, var(--haze), transparent), var(--paper); }
   .home .masthead { width: calc(100% - 2 * var(--gutter)); }
-  .hero { grid-template-columns: 100%; align-content: space-evenly; padding: 0 0 2.9rem; gap: .8rem; }
-  .hero-copy { padding: clamp(1.75rem, 5svh, 4rem) var(--gutter) 0; }
+  .hero { grid-template-columns: 100%; align-content: space-evenly; padding: 0 0 .5rem; gap: .8rem; }
+  .hero-copy { grid-area: 1 / 1; padding: clamp(1.75rem, 5svh, 4rem) var(--gutter) 0; }
   .hero h1 { font-size: clamp(5rem, 22vw, 7.6rem); }
   .bio { font-size: clamp(.96rem, 4.15vw, 1.12rem); margin-block: 1.15rem 1.45rem; }
   .intro { line-height: 1.9; }
   .profile-link { font-size: .88rem; padding: .73rem 1.35rem; gap: .9rem; }
   .hero-art { width: min(100%, 30rem); justify-self: end; }
-  .motion-toggle { bottom: .75rem; }
+  .motion-toggle { position: static; grid-area: 1 / 1; place-self: end; margin-right: var(--gutter); }
 }
-@media (max-width: 740px) and (max-height: 740px) {
+@media (max-width: 740px) and (max-height: 820px) {
   .hero-copy { padding-top: 1.3rem; }
-  .hero-art { max-width: 47svh; }
+  .hero-art { max-width: 49svh; }
   .bio { margin-block: .9rem 1rem; }
+}
+@media (max-width: 740px) and (max-height: 610px) {
+  .hero-copy { padding-top: .9rem; }
+  .hero-art { max-width: 45svh; }
+  .bio { min-height: 0; margin-block: .6rem .75rem; }
 }
 
 /* Motion is opt-in at the media-query level, so the still page is complete. */
@@ -141,16 +137,14 @@ html:not(.js) .intro[lang="en"] { margin-top: 1em; }
   .profile-link:is(:hover, :focus-visible) svg { animation: point .5s var(--ease); }
   .hero-art img { animation: develop 1.24s var(--ease) backwards; }
 
-  .js .motion-toggle { display: grid; }
   .js .reflections { display: block; pointer-events: none; mix-blend-mode: screen; }
-  .timer { stroke-dasharray: 100; animation: clock var(--cycle) linear infinite; }
   .beam { animation: sweep var(--cycle) linear infinite; }
-  .rim { stroke-dasharray: 8 102; animation: edge var(--cycle) linear infinite backwards; }
-  .rim:nth-child(2) { animation-delay: .36s; }
-  .rim:nth-child(3) { animation-delay: .62s; }
+  .beam.echo { animation-direction: reverse; animation-delay: -.18s; fill-opacity: .65; }
+  .rim { stroke-dasharray: 9 102; animation: edge var(--cycle) ease-in-out infinite backwards; }
+  .rim:nth-child(2) { animation-delay: 1.25s; }
+  .rim:nth-child(3) { animation-delay: 3.35s; }
   .caustic { animation: refract var(--cycle) ease-in-out infinite; }
   .glint { opacity: 0; transition: opacity .48s, transform .18s ease-out; }
-  [data-paused="true"] :is(.reflections *, .timer) { animation-play-state: paused; }
   [data-paused="true"] .glint { display: none; }
 }
 
@@ -166,17 +160,16 @@ html:not(.js) .intro[lang="en"] { margin-top: 1em; }
   39% { transform: translate(-65%, 65%); opacity: 0; }
 }
 @keyframes develop { from { opacity: 0; } }
-@keyframes clock { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @keyframes sweep {
-  0%, 5% { transform: translateX(-25%); opacity: 0; }
-  12% { opacity: .74; }
-  32% { opacity: .46; }
-  41%, 100% { transform: translateX(110%); opacity: 0; }
+  0% { transform: translateX(-17%); opacity: 0; }
+  8% { opacity: .86; }
+  39% { opacity: .65; }
+  50%, 100% { transform: translateX(106%); opacity: 0; }
 }
 @keyframes edge {
-  0%, 7% { stroke-dashoffset: 10; opacity: 0; }
-  14%, 28% { opacity: .79; }
-  37%, 100% { stroke-dashoffset: -101; opacity: 0; }
+  0% { stroke-dashoffset: 10; opacity: 0; }
+  10%, 39% { opacity: .9; }
+  52%, 100% { stroke-dashoffset: -101; opacity: 0; }
 }
 @keyframes refract {
   0%, 100% { opacity: .12; transform: translateX(-11%); }

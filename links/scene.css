@@ -1,0 +1,34 @@
+.orrery { color: var(--forest); --cycle: 18s; }
+.orrery .motion-art { max-width: 50rem; height: auto; max-height: max(15rem, 40svh); }
+.orrery .empty-state { margin-top: clamp(.5rem, 1.5vw, 1.2rem); }
+.outer { --rx: 321px; --ry: 110px; --half: 9s; --start: -1.6s; }
+.middle { --rx: 247px; --ry: 86px; --half: 7s; --start: -8.1s; }
+.inner { --rx: 182px; --ry: 96px; --half: 5.5s; --start: -2.3s; }
+.axis-x { transform: translateX(var(--rx)); }
+.outer .axis-x { transform: translateX(calc(-1 * var(--rx))); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .orrery .motion-art { animation: assemble 1.3s var(--ease) backwards; }
+  .js .empty-state { animation: enter .72s var(--ease) .35s backwards; }
+  .js .core { animation: float 4.5s ease-in-out infinite alternate; }
+  .js .spark { animation: glimmer 2.7s ease-in-out infinite alternate; }
+  .js .spark:nth-child(2) { animation-delay: -2s; }
+  /* A quarter-turn separates the two components of each ellipse. */
+  .js .axis-x, .js .axis-y {
+    animation: horizontal var(--half) cubic-bezier(.37,0,.63,1) var(--start) infinite alternate;
+  }
+  .js .axis-y {
+    animation-name: vertical;
+    animation-delay: calc(var(--start) - var(--half) / 2);
+  }
+}
+@keyframes assemble { from { opacity: 0; transform: scale(.84) rotate(-10deg); } }
+@keyframes horizontal {
+  from { transform: translateX(calc(-1 * var(--rx))); }
+  to { transform: translateX(var(--rx)); }
+}
+@keyframes vertical {
+  from { transform: translateY(calc(-1 * var(--ry))); }
+  to { transform: translateY(var(--ry)); }
+}
+@keyframes float { from { transform: translateY(4px); } to { transform: translateY(-5px); } }
+@keyframes glimmer { from { opacity: .15; } to { opacity: 1; } }

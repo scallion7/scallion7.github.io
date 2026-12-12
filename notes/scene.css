@@ -1,0 +1,40 @@
+.lake { color: #28584b; --cycle: 15s; padding-block: .75rem 1rem; }
+[data-theme="dark"] .lake { color: #90c1a7; }
+.lake .motion-art {
+  height: clamp(19rem, 33vw, 27rem);
+  mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .lake .motion-art { animation: enter .9s var(--ease) backwards; }
+  .js .sunrise { animation: sunrise 2.8s var(--ease) backwards; }
+  .js .mist { animation: drift 16s ease-in-out infinite alternate; }
+  .js .flock { animation: fly var(--cycle) linear infinite; }
+  .js .wing { animation: beat 2.1s ease-in-out infinite alternate; }
+  .js .flock g:nth-child(2) .wing { animation-delay: -.85s; }
+  .js .flock g:nth-child(3) .wing { animation-delay: -1.4s; }
+  .js .boat { animation: drift 8.5s ease-in-out infinite alternate; }
+  .js .rock { animation: bob 3s ease-in-out infinite alternate; }
+  .js .wake { animation: ripple 4.5s ease-out infinite; }
+  .js .shimmer { animation: shimmer 2.7s ease-in-out infinite alternate; }
+  .js .ripples { animation: shimmer 4s ease-in-out -2s infinite alternate; }
+}
+@keyframes sunrise { from { transform: translateY(65px); opacity: 0; } }
+@keyframes drift { from { transform: translateX(-30px); } to { transform: translateX(28px); } }
+@keyframes fly {
+  0% { opacity: 0; transform: translate(-90px, 47px); }
+  12%, 75% { opacity: .9; }
+  95%, 100% { opacity: 0; transform: translate(335px, -35px); }
+}
+@keyframes beat { from { transform: scaleY(1); } to { transform: scaleY(-.48); } }
+@keyframes bob {
+  from { transform: rotate(-1.6deg) translateY(1.2px); }
+  to { transform: rotate(1.6deg) translateY(-1.5px); }
+}
+@keyframes ripple {
+  from { transform: scale(.45); opacity: .38; }
+  to { transform: scale(1.45); opacity: 0; }
+}
+@keyframes shimmer {
+  from { transform: translateX(-9px); opacity: .22; }
+  to { transform: translateX(12px); opacity: .86; }
+}

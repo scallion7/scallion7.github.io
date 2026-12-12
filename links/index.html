@@ -18,8 +18,9 @@
   <meta property="og:image:height" content="1086">
   <link rel="icon" type="image/png" href="/assets/mark.png">
   <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/InstrumentSerif-Regular.ttf" crossorigin>
-  <script src="/site.js?v=1"></script>
-  <link rel="stylesheet" href="/styles.css?v=4">
+  <script src="/site.js?v=2"></script>
+  <link rel="stylesheet" href="/styles.css?v=6">
+  <link rel="stylesheet" href="/links/scene.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -39,9 +40,74 @@
     </div>
   </header>
 
-  <main id="main" class="container inner-page" tabindex="-1">
+  <main id="main" class="container inner-page illustrated" tabindex="-1">
     <header class="page-head"><h1>友情链接</h1></header>
-    <p class="empty-state">暂时还没有收录友站。</p>
+    <div class="scene orrery" data-ambient>
+      <svg class="motion-art" viewBox="0 0 800 410" aria-hidden="true">
+        <defs>
+          <radialGradient id="aura">
+            <stop stop-color="#69b890" stop-opacity=".23"/>
+            <stop offset="1" stop-color="#69b890" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="jade" cx=".68" cy=".8" r=".82">
+            <stop stop-color="#b6f6b3"/>
+            <stop offset=".28" stop-color="#55b68a"/>
+            <stop offset=".64" stop-color="#12553e"/>
+            <stop offset=".81" stop-color="#0a342b"/>
+            <stop offset=".95" stop-color="#438467"/>
+            <stop offset="1" stop-color="#cbf5de"/>
+          </radialGradient>
+          <radialGradient id="brass" cx=".33" cy=".24" r=".83">
+            <stop stop-color="#fffce5"/>
+            <stop offset=".4" stop-color="#f6d698"/>
+            <stop offset=".85" stop-color="#ae6b34"/>
+            <stop offset="1" stop-color="#e1a76b"/>
+          </radialGradient>
+          <linearGradient id="gloss" x2=".28" y2=".9">
+            <stop stop-color="#fafff5" stop-opacity=".93"/>
+            <stop offset=".45" stop-color="#fafff5" stop-opacity=".19"/>
+            <stop offset="1" stop-color="#fafff5" stop-opacity="0"/>
+          </linearGradient>
+          <g id="pearl">
+            <circle r="78" fill="url(#jade)"/>
+            <path d="M-75 3A76 76 0 0 1 63-43Q26-59-8-17T-75 3Z" fill="url(#gloss)"/>
+            <path d="M-61-37Q-48-64-8-69Q-45-60-61-37M4 72Q47 61 66 25Q54 65 4 72" fill="#e2ffdf"/>
+            <circle r="77" stroke="#ebffe9" stroke-opacity=".48" fill="none"/>
+          </g>
+          <path id="spark" d="M0-11Q.7-.7 8 0Q.7.7 0 11Q-.7.7-8 0Q-.7-.7 0-11Z"/>
+        </defs>
+        <g transform="translate(400 205)">
+          <ellipse rx="395" ry="195" fill="url(#aura)"/>
+          <g fill="none" stroke="currentColor">
+            <ellipse rx="321" ry="110" transform="rotate(-12)" opacity=".55"/>
+            <ellipse rx="247" ry="86" transform="rotate(28)" opacity=".42"/>
+            <ellipse rx="182" ry="96" transform="rotate(-57)" opacity=".61"/>
+            <ellipse rx="286" ry="127" transform="rotate(-12)" stroke-dasharray="1 7" stroke-linecap="round" opacity=".46"/>
+            <circle r="101" opacity=".18"/>
+          </g>
+          <g fill="currentColor">
+            <use class="spark" href="#spark" x="-223" y="-104"/>
+            <use class="spark" href="#spark" x="251" y="69"/>
+            <circle r="2" cx="-172" cy="133"/><circle r="2" cx="184" cy="-136"/>
+            <circle r="2" cx="95" cy="123"/><circle r="1.6" cx="-308" cy="-40"/>
+          </g>
+          <g class="core">
+            <use href="#pearl"/>
+            <g transform="translate(-32 -59)"><use class="spark" href="#spark" fill="#ffffe8"/></g>
+          </g>
+          <g class="orbit outer" transform="rotate(-12)">
+            <g class="axis-x"><g class="axis-y"><use href="#pearl" transform="scale(.31)"/></g></g>
+          </g>
+          <g class="orbit middle" transform="rotate(28)">
+            <g class="axis-x"><g class="axis-y"><circle r="14" fill="url(#brass)"/></g></g>
+          </g>
+          <g class="orbit inner" transform="rotate(-57)">
+            <g class="axis-x"><g class="axis-y"><use href="#pearl" transform="scale(.19) rotate(57)"/></g></g>
+          </g>
+        </g>
+      </svg>
+      <p class="empty-state">暂时还没有收录友站。</p>
+    </div>
   </main>
 
   <footer class="site-footer">
