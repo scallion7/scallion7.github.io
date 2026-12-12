@@ -2,19 +2,25 @@
 
 [访问主页](https://scallion7.github.io/)
 
-首页展示个人介绍。顶部导航连接[个人项目](https://scallion7.github.io/projects/)、[个人随笔](https://scallion7.github.io/notes/)和[友情链接](https://scallion7.github.io/links/)。网站通过 GitHub Pages 从 `main` 分支根目录发布。
+首页展示个人介绍，支持中英文切换。顶部导航连接[个人项目](https://scallion7.github.io/projects/)、[个人随笔](https://scallion7.github.io/notes/)和[友情链接](https://scallion7.github.io/links/)。网站通过 GitHub Pages 从 `main` 分支根目录发布。
+
+全站默认跟随系统的明暗模式。右上角可切换主题，首页右下角可暂停光影。浏览器会记住这两项选择和首页语言。系统启用“减少动态效果”后，页面会停用动画。禁用 JavaScript 时，首页同时显示两段介绍。
 
 ## 修改内容
 
 | 内容 | 文件 |
 | --- | --- |
 | 首页介绍与封面 | [index.html](index.html) |
+| 首页布局与动画 | [home.css](home.css) |
+| 明暗模式、首页语言与光影交互 | [site.js](site.js) |
 | 项目列表与详情 | [projects/index.html](projects/index.html) 和 [projects](projects/) 下各项目目录中的 `index.html` |
 | 个人随笔 | [notes/index.html](notes/index.html) |
 | 友链名录 | [links/index.html](links/index.html) |
 | 全站样式 | [styles.css](styles.css) |
 
 可在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 预览。提交到 `main` 后，GitHub Pages 会重新发布。
+
+首页的反光轮廓按封面原图的 1448 × 1086 坐标绘制。更换封面构图时，需要同步调整 `index.html` 中的 `.reflections` 路径。光影周期由 `home.css` 中的 `--cycle` 控制。
 
 ## 素材
 
