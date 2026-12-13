@@ -330,16 +330,69 @@ main { flex: 1 0 auto; }
     animation: rule .95s var(--ease) backwards;
   }
   .page-head h1 { animation: unfold .7s var(--ease) backwards; }
-  :root:not(.theme-switching) .site-header { view-transition-name: masthead; }
-  .travel { view-transition-name: project-title; }
-  ::view-transition-group(project-title) { animation-duration: .52s; animation-timing-function: var(--ease); }
+
+  /* Slide the underline between sections. For project details, fade the header
+     in place with the background so it never travels the list's scroll distance. */
+  :root:not(.theme-switching, :has(.travel)) {
+    .brand { view-transition-name: brand; }
+    .site-tools { view-transition-name: tools; }
+    .main-nav a[aria-current]::after { view-transition-name: nav-marker; }
+  }
+  :root:active-view-transition .main-nav a:not([aria-current])::after { visibility: hidden; }
+  ::view-transition-group(brand), ::view-transition-group(tools), ::view-transition-group(nav-marker) {
+    animation-duration: .46s;
+    animation-timing-function: cubic-bezier(.35,0,.2,1);
+  }
+  /* Only the homepage has language controls. Keep the theme icon right-aligned. */
+  ::view-transition-old(tools), ::view-transition-new(tools) {
+    inset-inline: auto 0;
+    width: auto;
+    height: 100%;
+  }
+
+  .travel { width: fit-content; view-transition-name: project-title; }
+  ::view-transition-group(project-title) {
+    animation-duration: .46s;
+    animation-timing-function: cubic-bezier(.42,0,.16,1);
+  }
+  ::view-transition-old(project-title), ::view-transition-new(project-title) {
+    animation-delay: .08s;
+    animation-duration: .1s;
+  }
+
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+  @supports (view-transition-name: match-element) and (view-transition-class: page) {
+    /* Different documents get independent layers, even at different scroll positions.
+       Keep glass and reflections separate so they still blend with the backdrop. */
+    :root:not(.theme-switching) :is(.inner-page, .site-footer, .reading-progress,
+        .hero-copy, .hero-art > *, .home .motion-toggle) {
+      view-transition-name: match-element;
+      view-transition-class: page;
+    }
+    /* A one-line project link can wrap to two lines in the detail heading. */
+    @media (max-width: 400px) {
+      .travel { view-transition-class: page; }
+    }
+    /* Fade the previous background over live links. Without a transition type,
+       the browser crossfades both background snapshots with the same timing. */
+    :root:active-view-transition-type(arrival) { view-transition-name: none; }
+    :root:active-view-transition-type(arrival)::view-transition { pointer-events: none; }
+    ::view-transition-old(root), ::view-transition-new(root) {
+      animation-duration: .56s;
+      animation-timing-function: cubic-bezier(.36,0,.26,1);
+    }
+    ::view-transition-old(.page) { animation: depart .17s cubic-bezier(.4,0,.7,1) both; }
+    ::view-transition-new(.page) { animation: arrive .34s .14s var(--ease) both; }
+  }
+
   :root.theme-switching::view-transition-old(root), :root.theme-switching::view-transition-new(root) {
     animation: none;
     mix-blend-mode: normal;
   }
   :root.theme-switching::view-transition-new(root) { animation: daylight .65s var(--ease) both; }
 }
+@keyframes depart { to { opacity: 0; transform: translateY(-4px); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(5px); } }
 @keyframes rule { from { transform: scaleX(0); } }
 @keyframes unfold {
   from { clip-path: inset(0 0 100% 0); transform: translateY(.45em); }

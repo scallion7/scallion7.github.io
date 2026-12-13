@@ -180,5 +180,9 @@
     transition.finished.finally(() => title.classList.remove("travel"));
   }
   window.addEventListener("pageswap", e => shareTitle(e.viewTransition, e.activation?.entry?.url));
-  window.addEventListener("pagereveal", e => shareTitle(e.viewTransition, window.navigation?.activation?.from?.url));
+  window.addEventListener("pagereveal", e => {
+    // Keep the incoming navigation clickable while the previous page fades.
+    e.viewTransition?.types?.add("arrival");
+    shareTitle(e.viewTransition, window.navigation?.activation?.from?.url);
+  });
 })();

@@ -70,6 +70,12 @@ html:not(.js) .intro[lang="en"] { margin-top: 1em; }
 .hero-art img, .hero-art canvas, .reflections { grid-area: 1 / 1; width: 100%; height: auto; min-width: 0; }
 .hero-art canvas { pointer-events: none; aspect-ratio: 4 / 3; }
 .hero-art.is-rendered img { visibility: hidden; }
+/* A live canvas can lose its surface when the outgoing document is suspended.
+   Keep the reflection layer and use the original photograph for the handoff. */
+.hero-art[data-resting], .home:has(.main-nav a:is(:hover, :focus-visible)) .hero-art:not(:hover) {
+  img { visibility: visible; }
+  canvas { visibility: hidden; }
+}
 .hero-art :is(img, canvas) {
   filter: brightness(1.53) contrast(1.22) saturate(.68);
   mix-blend-mode: multiply;

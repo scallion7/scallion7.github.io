@@ -293,6 +293,8 @@
     renderer(project);
     relight(project);
     show(true);
+    // At rest the source image and mesh coincide. Prefer the image for page snapshots.
+    art.toggleAttribute("data-resting", !moving && !aimX && !aimY);
     if (moving) wake();
   }
   function steer(event) {
