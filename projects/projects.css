@@ -1,3 +1,29 @@
+:root {
+  --paper: #f6f9fb;
+  --ink: #192f40;
+  --secondary: #364e60;
+  --quiet: #516779;
+  --accent: #255f83;
+  --line: #c6d6e0;
+  --light-line: #d0dfe8;
+  --panel: #e9f1f6;
+  --haze: #e0eef5;
+  --wave: #367e89;
+}
+:root[data-theme="dark"] {
+  --paper: #101e28;
+  --ink: #edf5fa;
+  --secondary: #d3e1ec;
+  --quiet: #acc2d1;
+  --accent: #91cdea;
+  --line: #405767;
+  --light-line: #364e5e;
+  --panel: #1a303e;
+  --haze: #1b3546;
+  --wave: #8acfc8;
+}
+body { background-image: radial-gradient(ellipse 80% 38rem at 82% 0, var(--haze), transparent); }
+
 .projects-head { align-items: center; gap: clamp(1rem, 4vw, 4rem); --cycle: 5.4s; }
 .projects-head h1, .projects-head a { flex: none; }
 .projects-head .motion-toggle { position: static; flex: none; margin-left: clamp(-3rem, -3vw, -.75rem); }
@@ -7,10 +33,10 @@
   flex: 1;
   min-width: 0;
   height: clamp(3.1rem, 6vw, 5rem);
-  color: var(--forest);
+  color: var(--accent);
 }
 .project { position: relative; }
-.project:is(:hover, :focus-within) h2 { color: var(--forest); }
+.project:is(:hover, :focus-within) h2 { color: var(--accent); }
 @media (max-width: 600px) {
   .projects-head {
     display: grid;
@@ -53,7 +79,7 @@
     position: absolute;
     inset: auto 0 -1px;
     height: 1px;
-    background: var(--forest);
+    background: var(--accent);
     transform: scaleX(0);
     transform-origin: right;
     transition: transform .55s var(--ease);
@@ -76,14 +102,14 @@
     inset: 0 0 auto;
     height: 3px;
     z-index: 3;
-    background: var(--forest);
+    background: var(--accent);
     transform-origin: left;
     pointer-events: none;
   }
   .environment :is(dl > div, tbody tr) { transition: background-color .2s, color .2s; }
   .environment :is(dl > div, tbody tr):is(:hover, :active) {
-    background-color: color-mix(in srgb, var(--forest) 10%, transparent);
-    color: var(--forest);
+    background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+    color: var(--accent);
   }
   .case-image > a { position: relative; }
   .case-image > a::after {
@@ -95,7 +121,7 @@
     --radius: clamp(3.5rem, 6vw, 5.5rem);
     --center: var(--lens-x, 50%) var(--lens-y, 50%);
     background:
-      radial-gradient(circle at var(--center), transparent calc(var(--radius) - 3px), var(--paper) calc(var(--radius) - 2px), var(--forest) var(--radius)),
+      radial-gradient(circle at var(--center), transparent calc(var(--radius) - 3px), var(--paper) calc(var(--radius) - 2px), var(--accent) var(--radius)),
       var(--preview) var(--center) / 200% 200% no-repeat;
     clip-path: circle(var(--radius) at var(--center));
     transition: opacity .18s;

@@ -28,7 +28,8 @@
     const dark = theme ? theme === "dark" : darkMode.matches;
     root.dataset.theme = dark ? "dark" : "light";
     themeButton.setAttribute("aria-pressed", String(dark));
-    themeMeta.content = dark ? "#0e1e17" : "#fafbf6";
+    const paper = getComputedStyle(root).getPropertyValue("--paper").trim();
+    if (paper) themeMeta.content = paper;
   }
   root.classList.add("js");
   applyTheme();

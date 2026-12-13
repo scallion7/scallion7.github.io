@@ -12,7 +12,7 @@
   [data-gesture="lake"][role="button"] { cursor: pointer; }
   [data-gesture][data-dragging] { cursor: grabbing; }
   [data-gesture]:focus:not(:focus-visible) { outline: none; }
-  [data-gesture]:focus-visible { outline: 2px solid var(--forest); outline-offset: -2px; border-radius: .45rem; }
+  [data-gesture]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: .45rem; }
 
   .gesture-hint {
     position: absolute;
@@ -62,7 +62,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse 19rem 10rem at var(--spot), var(--forest), transparent);
+      background: radial-gradient(ellipse 19rem 10rem at var(--spot), var(--accent), transparent);
       pointer-events: none;
       opacity: 0;
       transition: opacity .38s;

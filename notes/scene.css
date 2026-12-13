@@ -1,5 +1,35 @@
-.lake { color: #28584b; --cycle: 15s; padding-block: .75rem 1rem; }
-[data-theme="dark"] .lake { color: #90c1a7; }
+:root {
+  --paper: #fcf8f0;
+  --ink: #392e25;
+  --secondary: #554739;
+  --quiet: #706053;
+  --accent: #8c5130;
+  --line: #dfd2c0;
+  --light-line: #e8ddcf;
+  --panel: #f5eddf;
+  --haze: #f9ecd7;
+  --mountain: #645748;
+}
+:root[data-theme="dark"] {
+  --paper: #201e1c;
+  --ink: #f8efe2;
+  --secondary: #eadccd;
+  --quiet: #ccbbab;
+  --accent: #edb887;
+  --line: #5b4d42;
+  --light-line: #493d33;
+  --panel: #32291f;
+  --haze: #362e28;
+  --mountain: #ae9b8b;
+}
+body { background-image: radial-gradient(ellipse 70% 62% at 49% 49%, var(--haze), transparent); }
+.lake { color: var(--mountain); --cycle: 15s; padding-block: .75rem 1rem; }
+[data-theme="dark"] .lake .shore { color: #1e1d1c; }
+[data-theme="dark"] .lake .flock { color: #f2d7b1; }
+[data-theme="dark"] .lake .mist { fill: #f4dec2; opacity: .26; }
+[data-theme="dark"] #dawn stop:first-child { stop-color: #f1b07c; }
+[data-theme="dark"] #dawn stop:last-child { stop-color: #ffcd9e; stop-opacity: .8; }
+[data-theme="dark"] #horizon stop:first-child { stop-opacity: .34; }
 .lake .motion-art {
   height: clamp(19rem, 33vw, 27rem);
   mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent);

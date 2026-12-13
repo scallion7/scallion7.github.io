@@ -38,7 +38,7 @@
   white-space: nowrap;
 }
 .hero h1 span, .hero h1 em { display: inline-block; }
-.hero h1 em { color: var(--forest); font-weight: 400; }
+.hero h1 em { color: var(--accent); font-weight: 400; }
 .bio {
   margin-block: clamp(1.35rem, 2.5vw, 2.75rem) clamp(1.65rem, 2.7vw, 2.9rem);
   font-size: clamp(1.03rem, 1.5vw, 1.35rem);
@@ -63,7 +63,7 @@ html:not(.js) .intro[lang="en"] { margin-top: 1em; }
   line-height: 1.5;
   letter-spacing: .015em;
 }
-.profile-link:hover { color: var(--paper); background: var(--forest); }
+.profile-link:hover { color: var(--paper); background: var(--accent); }
 .profile-link svg { width: 1.08rem; height: 1.08rem; }
 
 .hero-art { display: grid; align-items: center; user-select: none; }

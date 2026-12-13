@@ -1,4 +1,28 @@
-.orrery { color: var(--forest); --cycle: 18s; }
+:root {
+  --paper: #f8f7fb;
+  --ink: #302d45;
+  --secondary: #4a4761;
+  --quiet: #655f78;
+  --accent: #63538c;
+  --line: #d6d0e2;
+  --light-line: #e3deed;
+  --panel: #efecf6;
+  --haze: #eae6f6;
+}
+:root[data-theme="dark"] {
+  --paper: #191a29;
+  --ink: #f0eefb;
+  --secondary: #dfdbea;
+  --quiet: #c2bcd6;
+  --accent: #c3b4f1;
+  --line: #514d68;
+  --light-line: #423f59;
+  --panel: #29283e;
+  --haze: #2d2b49;
+}
+body { background-image: radial-gradient(ellipse 70% 65% at 60% 57%, var(--haze), transparent); }
+
+.orrery { color: var(--accent); --cycle: 18s; }
 .orrery .motion-art { max-width: 50rem; height: auto; max-height: max(15rem, 40svh); }
 .orrery .empty-state { margin-top: clamp(.5rem, 1.5vw, 1.2rem); }
 .outer { --rx: 321px; --ry: 110px; --half: 9s; --start: -1.6s; }
