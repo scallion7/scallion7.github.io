@@ -12,6 +12,16 @@
 
 项目列表随滚动逐项显示。在支持跨文档视图过渡的浏览器里，项目标题还会从列表平滑移到详情页。
 
+| 页面 | 鼠标与触屏操作 |
+| --- | --- |
+| 首页 | 移动指针或轻触玻璃，让高光跟随指尖。 |
+| 个人项目 | 移到波形上，按住拖动，松开后波纹向两侧传播。 |
+| 项目详情 | 滚动时顶部显示阅读进度。将鼠标移到数据行上可以高亮该行，移到项目截图上可以局部放大。 |
+| 个人随笔 | 轻点湖面泛起涟漪，纸船会驶向落点。横向拖动可以引导纸船。 |
+| 友情链接 | 左右拖动星轨，松手后卫星会逐渐回到原来的速度。轻点左右两侧可以改变转动方向。 |
+
+也可用 Tab 选中波形、湖面或星轨，再用左右方向键、空格或回车键操作。暂停动画时，插画也会暂停响应手势。
+
 ## 修改内容
 
 | 内容 | 文件 |
@@ -19,8 +29,10 @@
 | 首页介绍与封面 | [index.html](index.html) |
 | 首页布局与动画 | [home.css](home.css) |
 | 明暗模式、首页语言与动画控制 | [site.js](site.js) |
+| 波形、纸船和星轨的手势与键盘交互 | [interactions.js](interactions.js) 和 [interactions.css](interactions.css) |
 | 项目列表与详情 | [projects/index.html](projects/index.html) 和 [projects](projects/) 下各项目目录中的 `index.html` |
 | 波形、列表和详情页动画 | [projects/projects.css](projects/projects.css) |
+| 详情页阅读进度和截图放大镜 | [projects/detail.js](projects/detail.js) |
 | 个人随笔与山水动画 | [notes/index.html](notes/index.html) 和 [notes/scene.css](notes/scene.css) |
 | 友链名录与星轨动画 | [links/index.html](links/index.html) 和 [links/scene.css](links/scene.css) |
 | 全站样式 | [styles.css](styles.css) |

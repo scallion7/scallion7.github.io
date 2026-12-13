@@ -1,0 +1,77 @@
+/* Only the three illustrations get a gesture surface. Vertical swipes still scroll. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-gesture][role="button"] {
+    pointer-events: auto;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    cursor: grab;
+  }
+  [data-gesture] * { pointer-events: none; }
+  [data-gesture="lake"][role="button"] { cursor: pointer; }
+  [data-gesture][data-dragging] { cursor: grabbing; }
+  [data-gesture]:focus:not(:focus-visible) { outline: none; }
+  [data-gesture]:focus-visible { outline: 2px solid var(--forest); outline-offset: -2px; border-radius: .45rem; }
+
+  .gesture-hint {
+    position: absolute;
+    bottom: 1.75rem;
+    right: 3.65rem;
+    color: var(--quiet);
+    font-size: .78rem;
+    letter-spacing: .055em;
+    pointer-events: none;
+    transition: opacity .35s;
+  }
+  .gesture-hint::before {
+    content: "";
+    display: inline-block;
+    width: 1.5rem;
+    height: .6rem;
+    margin-right: .5rem;
+    background: radial-gradient(circle, currentColor 2px, transparent 2.6px),
+                linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+    vertical-align: .02rem;
+  }
+  [data-used]:not(:focus-visible) ~ .gesture-hint { opacity: 0; }
+  .projects-head .gesture-hint { right: auto; bottom: .3rem; left: 54%; transform: translateX(-50%); }
+  @media (max-width: 900px) {
+    .js .projects-head { padding-bottom: 1.65rem; }
+    .projects-head .gesture-hint { left: 50%; }
+  }
+
+  .lake .sunlight, .lake .shore { transition: transform .6s var(--ease); }
+  .lake .sunlight { transform: translateX(var(--sun-offset, 0px)); }
+  .lake .shore {
+    transform-origin: center;
+    transform: translateX(var(--bank-offset, 0px)) scaleX(1.05);
+  }
+  .splashes ellipse { animation: spread 1.6s cubic-bezier(.12,.57,.42,1) both; }
+  .splashes ellipse:nth-child(2) { animation-delay: .17s; }
+  .splashes ellipse:nth-child(3) { animation-delay: .36s; }
+
+  .orrery .system, .orrery .polish { transition: transform .48s var(--ease); }
+  .orrery .axis-x { animation-delay: calc(var(--start) - var(--phase, 0s)); }
+  .orrery .axis-y { animation-delay: calc(var(--start) - var(--half) / 2 - var(--phase, 0s)); }
+  .orrery [data-dragging] :is(.axis-x, .axis-y) { animation-play-state: paused; }
+  [data-paused="true"] [data-gesture] * { transition: none; }
+
+  @media (hover: hover) {
+    .project::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 19rem 10rem at var(--spot), var(--forest), transparent);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .38s;
+    }
+    [data-paused="false"] .project:hover::before { opacity: .065; }
+  }
+}
+@keyframes spread {
+  0% { transform: scale(.08); opacity: 0; }
+  10% { opacity: .75; }
+  100% { transform: scale(1); opacity: 0; }
+}

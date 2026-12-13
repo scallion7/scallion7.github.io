@@ -71,6 +71,36 @@
   .case-prose { animation: enter .74s var(--ease) .21s backwards; }
   .case-body > :is(aside, figure) { animation: unroll .92s var(--ease) .2s backwards; }
   .case-body > :is(aside, figure):focus-within { clip-path: none !important; }
+  .reading-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 3px;
+    z-index: 3;
+    background: var(--forest);
+    transform-origin: left;
+    pointer-events: none;
+  }
+  .environment :is(dl > div, tbody tr) { transition: background-color .2s, color .2s; }
+  .environment :is(dl > div, tbody tr):is(:hover, :active) {
+    background-color: color-mix(in srgb, var(--forest) 10%, transparent);
+    color: var(--forest);
+  }
+  .case-image > a { position: relative; }
+  .case-image > a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    --radius: clamp(3.5rem, 6vw, 5.5rem);
+    --center: var(--lens-x, 50%) var(--lens-y, 50%);
+    background:
+      radial-gradient(circle at var(--center), transparent calc(var(--radius) - 3px), var(--paper) calc(var(--radius) - 2px), var(--forest) var(--radius)),
+      var(--preview) var(--center) / 200% 200% no-repeat;
+    clip-path: circle(var(--radius) at var(--center));
+    transition: opacity .18s;
+  }
+  .case-image > a[data-inspecting]::after { opacity: 1; }
 }
 @keyframes plot { from { stroke-dashoffset: 1; } }
 @keyframes signal {

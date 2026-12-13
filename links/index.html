@@ -21,6 +21,8 @@
   <script src="/site.js?v=2"></script>
   <link rel="stylesheet" href="/styles.css?v=6">
   <link rel="stylesheet" href="/links/scene.css?v=1">
+  <link rel="stylesheet" href="/interactions.css?v=1">
+  <script defer src="/interactions.js?v=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -43,7 +45,7 @@
   <main id="main" class="container inner-page illustrated" tabindex="-1">
     <header class="page-head"><h1>友情链接</h1></header>
     <div class="scene orrery" data-ambient>
-      <svg class="motion-art" viewBox="0 0 800 410" aria-hidden="true">
+      <svg class="motion-art" data-gesture="orbit" viewBox="0 0 800 410" aria-hidden="true">
         <defs>
           <radialGradient id="aura">
             <stop stop-color="#69b890" stop-opacity=".23"/>
@@ -76,7 +78,7 @@
           </g>
           <path id="spark" d="M0-11Q.7-.7 8 0Q.7.7 0 11Q-.7.7-8 0Q-.7-.7 0-11Z"/>
         </defs>
-        <g transform="translate(400 205)">
+        <g class="system" transform="translate(400 205)">
           <ellipse rx="395" ry="195" fill="url(#aura)"/>
           <g fill="none" stroke="currentColor">
             <ellipse rx="321" ry="110" transform="rotate(-12)" opacity=".55"/>
@@ -93,7 +95,7 @@
           </g>
           <g class="core">
             <use href="#pearl"/>
-            <g transform="translate(-32 -59)"><use class="spark" href="#spark" fill="#ffffe8"/></g>
+            <g class="polish" transform="translate(-32 -59)"><use class="spark" href="#spark" fill="#ffffe8"/></g>
           </g>
           <g class="orbit outer" transform="rotate(-12)">
             <g class="axis-x"><g class="axis-y"><use href="#pearl" transform="scale(.31)"/></g></g>
@@ -106,6 +108,7 @@
           </g>
         </g>
       </svg>
+      <span class="gesture-hint" hidden>左右拖动星轨</span>
       <p class="empty-state">暂时还没有收录友站。</p>
     </div>
   </main>
