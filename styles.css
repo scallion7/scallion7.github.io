@@ -377,6 +377,8 @@ main { flex: 1 0 auto; }
        the browser crossfades both background snapshots with the same timing. */
     :root:active-view-transition-type(arrival) { view-transition-name: none; }
     :root:active-view-transition-type(arrival)::view-transition { pointer-events: none; }
+    /* On arrival the glass needs the live gradient beneath its blend modes. */
+    :root:active-view-transition-type(arrival) .home .hero-art > * { view-transition-name: none; }
     ::view-transition-old(root), ::view-transition-new(root) {
       animation-duration: .56s;
       animation-timing-function: cubic-bezier(.36,0,.26,1);
