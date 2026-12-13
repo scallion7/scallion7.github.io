@@ -67,18 +67,26 @@ html:not(.js) .intro[lang="en"] { margin-top: 1em; }
 .profile-link svg { width: 1.08rem; height: 1.08rem; }
 
 .hero-art { display: grid; align-items: center; user-select: none; }
-.hero-art img, .reflections { grid-area: 1 / 1; width: 100%; height: auto; }
-.hero-art img {
+.hero-art img, .hero-art canvas, .reflections { grid-area: 1 / 1; width: 100%; height: auto; min-width: 0; }
+.hero-art canvas { pointer-events: none; aspect-ratio: 4 / 3; }
+.hero-art.is-rendered img { visibility: hidden; }
+.hero-art :is(img, canvas) {
   filter: brightness(1.53) contrast(1.22) saturate(.68);
   mix-blend-mode: multiply;
   mask-image: linear-gradient(to right, transparent, #000 7%, #000 94%, transparent),
               linear-gradient(transparent, #000 7%, #000 90%, transparent);
   mask-composite: intersect;
 }
-[data-theme="dark"] .hero-art img {
+[data-theme="dark"] .hero-art :is(img, canvas) {
   filter: brightness(1.55) contrast(1.18) invert(1) hue-rotate(180deg) saturate(.68);
   mix-blend-mode: screen;
 }
+.hero-art canvas {
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 96%, transparent),
+              linear-gradient(transparent, #000 2%, #000 90%, transparent);
+}
+.hero-art canvas.software { filter: brightness(1.71) contrast(1.25) saturate(.68); }
+[data-theme="dark"] .hero-art canvas.software { filter: brightness(1.71) contrast(1.25) invert(1) hue-rotate(180deg) saturate(.68); }
 .motion-toggle {
   bottom: clamp(1.25rem, 4.5svh, 3.25rem);
   right: var(--gutter);
@@ -135,7 +143,12 @@ html:not(.js) .intro[lang="en"] { margin-top: 1em; }
   }
   .profile-link:is(:hover, :focus-visible) { box-shadow: 0 10px 25px -10px #14583561; }
   .profile-link:is(:hover, :focus-visible) svg { animation: point .5s var(--ease); }
-  .hero-art img { animation: develop 1.24s var(--ease) backwards; }
+  .hero-art :is(img, canvas) { animation: develop 1.24s var(--ease) backwards; }
+  .hero-art { touch-action: pan-y pinch-zoom; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .hero-art[data-ready] { cursor: grab; }
+  .hero-art[data-ready]:active { cursor: grabbing; }
+  .hero-art[data-ready]:focus-visible { outline-offset: -3px; }
+  [data-paused="true"] .hero-art { cursor: default; }
 
   .js .reflections { display: block; pointer-events: none; mix-blend-mode: screen; }
   .beam { animation: sweep var(--cycle) linear infinite; }
