@@ -1,0 +1,202 @@
+/* Only collapse the extra links when the full album can be opened. */
+.album {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(4px, .5vw, 8px);
+  margin: 0 1.8rem clamp(1.15rem, 2vw, 1.65rem) .1rem;
+}
+.album a {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--accent) 6%, var(--paper));
+  border-radius: clamp(.35rem, .85vw, .8rem);
+  cursor: zoom-in;
+}
+.album a:focus-visible { z-index: 1; outline-offset: 1px; }
+.album img { height: 100%; object-fit: cover; }
+:is(.album-wide, .album-tall):not(.interactive) a { aspect-ratio: 1; }
+.album:not(.interactive) img { object-fit: contain; }
+.album.interactive .album-extra { display: none; }
+
+/* Keep a 4:3 or 3:4 lead photograph and a contact sheet alongside it. */
+:is(.album-wide, .album-tall).interactive {
+  aspect-ratio: 2;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+.album-wide.interactive { grid-template-columns: 2fr 1fr; }
+.album-tall.interactive { grid-template-columns: 1.2fr 1fr 1fr; }
+:is(.album-wide, .album-tall).interactive a:first-child { grid-row: span 2; }
+.album-triptych a { aspect-ratio: 3 / 4; }
+.album-pages { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.album-pages a { aspect-ratio: 3 / 5; }
+.album-stills { grid-template-columns: 1.5fr 1.5fr .89fr; }
+.album-stills a:first-child { aspect-ratio: 3 / 2; }
+.album-solo { grid-template-columns: minmax(0, 1fr); }
+.album-solo img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(17rem, 49svh, 30rem);
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.album-count { display: none; }
+:is(.album-wide, .album-tall).interactive .album-count {
+  display: flex;
+  align-items: center;
+  gap: .38rem;
+  position: absolute;
+  inset: auto auto .85em .85em;
+  padding: .38em .82em;
+  color: white;
+  background: #11161aba;
+  border: 1px solid #ffffff45;
+  backdrop-filter: blur(16px);
+  border-radius: 2rem;
+  font: 500 clamp(.73rem, 1vw, .85rem)/1.4 var(--body);
+}
+.album-count svg { width: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+/* One native dialog for every entry. Leave the page at its reading position. */
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer {
+  --accent: white;
+  background: transparent;
+  color: white;
+  color-scheme: dark;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: max(.65rem, env(safe-area-inset-top)) env(safe-area-inset-right)
+           max(.65rem, env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  overflow: hidden;
+  border: 0;
+}
+.viewer::backdrop { background: #0d1012f2; backdrop-filter: blur(16px); }
+.viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .65rem;
+}
+.viewer header, .viewer-nav:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: clamp(.6rem, 2vw, 1.6rem);
+  padding-inline: clamp(.65rem, 2vw, 2rem);
+}
+#viewer-title {
+  margin-right: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.viewer-index, .viewer-source {
+  white-space: nowrap;
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+}
+.viewer-index { color: #dcdfde; }
+.viewer-source { padding-block: .6rem; }
+.viewer-source:hover { text-decoration: underline; text-underline-offset: .3em; }
+.viewer-stage {
+  container-type: size;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin-inline: 4.8rem;
+}
+.viewer-zoom {
+  flex: none;
+  width: 100%;
+  height: 100%;
+  margin: auto;
+  cursor: zoom-in;
+  touch-action: pan-y pinch-zoom;
+}
+.viewer-zoom img { height: 100%; object-fit: contain; }
+.viewer-zoom[aria-pressed="true"] {
+  width: max-content;
+  width: min(200cqw, 200cqh * var(--ratio));
+  height: auto;
+  cursor: zoom-out;
+  touch-action: auto;
+}
+.viewer-zoom[aria-pressed="true"] img { width: 100%; height: auto; }
+.viewer-nav { justify-content: center; }
+.viewer-close, .viewer-prev, .viewer-next {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: #ffffff15;
+  border: 1px solid #ffffff35;
+  border-radius: 50%;
+}
+.viewer-close { font: 300 1.75rem/1 var(--body); }
+.viewer-prev, .viewer-next { position: absolute; top: calc(50% - 1.375rem); }
+.viewer-prev { left: 1rem; }
+.viewer-next { right: 1rem; }
+.viewer-prev::before, .viewer-next::before {
+  content: "";
+  width: .67rem;
+  height: .67rem;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: translateX(-15%) rotate(45deg);
+}
+.viewer-prev::before { transform: translateX(15%) rotate(-135deg); }
+.viewer-strip {
+  position: relative;
+  display: flex;
+  gap: .5rem;
+  padding: .35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.viewer-strip button {
+  flex: none;
+  width: clamp(2.75rem, 4vw, 3.6rem);
+  aspect-ratio: 1;
+  opacity: .56;
+  border-radius: .45rem;
+}
+.viewer-strip img { height: 100%; object-fit: cover; border-radius: inherit; }
+.viewer-strip button[aria-current] { opacity: 1; outline: 2px solid white; outline-offset: 2px; }
+.viewer-strip button:focus-visible { opacity: 1; outline: 2px solid #8bd7ff; outline-offset: 2px; }
+.viewer-zoom:focus-visible { outline-offset: -2px; }
+
+@media (max-width: 700px) {
+  .album { margin-right: 0; }
+  .viewer-stage { margin-inline: 0; }
+  .viewer-prev, .viewer-next { position: static; }
+  #viewer-title { font-size: .9rem; }
+  .viewer-index, .viewer-source { font-size: .78rem; }
+}
+@media (hover: hover) {
+  .viewer :is(.viewer-close, .viewer-prev, .viewer-next):hover { background: #ffffff30; }
+  .viewer-strip button:hover { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open], .viewer::backdrop, .viewer-zoom img[loading] { animation: reveal-photo .22s var(--ease); }
+  .album img { transition: transform .45s var(--ease); }
+  .viewer-strip button { transition: opacity .18s; }
+  @media (hover: hover) {
+    .album:not(.album-pages, .album-solo) a:hover img { transform: scale(1.035); }
+  }
+}
+@keyframes reveal-photo { from { opacity: 0; } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .viewer::backdrop, .album.interactive .album-count { background: #101314; }
+}
+@media print {
+  .viewer[open] { display: none; }
+}

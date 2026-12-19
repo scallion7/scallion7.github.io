@@ -31,7 +31,7 @@
 | 项目详情 | 滚动时顶部显示阅读进度。将鼠标移到数据行上可以高亮该行，移到项目截图上可以局部放大。 |
 | 个人记录 | 轻点湖面泛起涟漪，纸船会驶向落点。横向拖动可以引导纸船。 |
 | 学习笔记、个人随笔 | 轻点书本翻页，轻点羽毛笔重新书写。也可以用 Tab 选中插画，按回车或空格操作。 |
-| 影评、影记、碎语 | 分别轻点场记板、相片或羽毛笔重播动画。 |
+| 影评、影记、碎语 | 分别轻点场记板、相片或羽毛笔重播动画。点击配图可打开图集，左右滑动或按方向键切换，再点图片可放大。按 Esc 关闭。 |
 | 友情链接 | 左右拖动星轨，松手后卫星会逐渐回到原来的速度。轻点左右两侧可以改变转动方向。 |
 
 也可用 Tab 选中玻璃叶片、波形、湖面或星轨，再用方向键、空格或回车键操作。暂停动画时，插画也会暂停响应手势。
@@ -52,6 +52,7 @@
 | 学习笔记与个人随笔 | [notes/study/index.html](notes/study/index.html) 和 [notes/essays/index.html](notes/essays/index.html) |
 | 随笔正文 | [影评](notes/essays/reviews/index.html)、[影记](notes/essays/photos/index.html)、[碎语](notes/essays/musings/index.html) |
 | 随笔排版、分类插画与单篇链接 | [notes/essays/essays.css](notes/essays/essays.css) 和 [notes/essays/essays.js](notes/essays/essays.js) |
+| 随笔配图与看图操作 | [assets/essays](assets/essays/)、[gallery.css](notes/essays/gallery.css) 和 [gallery.js](notes/essays/gallery.js) |
 | 翻页与书写交互 | [notes/paper.js](notes/paper.js) |
 | 友链名录与星轨动画 | [links/index.html](links/index.html) 和 [links/scene.css](links/scene.css) |
 | 全站样式 | [styles.css](styles.css) |
@@ -59,6 +60,8 @@
 可在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 预览。提交到 `main` 后，GitHub Pages 会重新发布。
 
 添加随笔时，在对应分类的 `.essay-list` 里新增一个 `<details>`，为它设置唯一且稳定的 `id`，用同一值填写「本篇链接」的 `#` 锚点。默认仅第一篇带 `open`。记得更新分类页和个人随笔总页的篇数。
+
+配图按原帖顺序存放在 `assets/essays/<文章 id>/`。发布前移除照片的 EXIF 信息，每张大图（如 `01.webp`）配一张预览图（如 `s01.webp`）。在正文前的 `.album` 中用链接指向大图，`img` 填预览图、预览尺寸和画面描述。多图影记的横版首图用 `album-wide`，竖版首图用 `album-tall`，分别从第 4 张和第 6 张起给链接加 `album-extra`。关闭 JavaScript 后，所有照片仍可逐张打开。
 
 首页的叶片、露珠和反光轮廓共用封面原图的 1448 × 1086 坐标。更换封面构图时，需要同步调整 `leaves.js` 中的 `stem`、`blades` 和 `droplets`，以及 `index.html` 中的 `.reflections` 路径。光影周期由 `home.css` 中的 `--cycle` 控制。
 
