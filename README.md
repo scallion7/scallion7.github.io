@@ -2,19 +2,21 @@
 
 [访问主页](https://scallion7.github.io/)
 
-首页展示中英文个人介绍，提供个人项目和 GitHub 两个入口。顶部导航连接[个人项目](https://scallion7.github.io/projects/)、[个人随笔](https://scallion7.github.io/notes/)和[友情链接](https://scallion7.github.io/links/)。网站通过 GitHub Pages 从 `main` 分支根目录发布。
+首页展示中英文个人介绍，提供个人项目和 GitHub 两个入口。顶部导航连接[个人项目](https://scallion7.github.io/projects/)、[个人记录](https://scallion7.github.io/notes/)和[友情链接](https://scallion7.github.io/links/)。网站通过 GitHub Pages 从 `main` 分支根目录发布。
+
+个人记录下设[学习笔记](https://scallion7.github.io/notes/study/)和[个人随笔](https://scallion7.github.io/notes/essays/)。两个子栏目可以直接互相切换，原来的 `/notes/` 地址保留为个人记录总页。
 
 全站默认跟随系统的明暗模式。浏览器会记住手动选择的主题和首页语言。禁用 JavaScript 时，首页同时显示两段介绍。
 
 ## 栏目配色
 
-首页保留叶绿色，项目列表和详情页共用雾蓝色，随笔用暖米色和茶褐色，友链用淡紫灰。左上角的绿色标志在各页保持一致。
+首页保留叶绿色，项目列表和详情页共用雾蓝色，个人记录用暖米色和茶褐色，友链用淡紫灰。左上角的绿色标志在各页保持一致。
 
 全站基础色在 [styles.css](styles.css) 中定义。各栏目在自己的样式表中设置浅色与深色变量。修改背景色 `--paper` 时，请同步更新对应 HTML 中的 `theme-color` 初始值。页面加载后，浏览器工具栏颜色会随当前配色更新。
 
 ## 页面动效
 
-首页的玻璃光影、项目页的波形、随笔页的湖上纸船和友链页的星轨会自动播放。圆形按钮可暂停和继续当前页的循环动画。刷新或重新进入页面后会恢复播放，切到后台时会暂停。系统启用“减少动态效果”后，网站会显示静态画面并隐藏播放控件。
+首页的玻璃光影、项目页的波形、个人记录的湖上纸船、翻页和书写动画，以及友链页的星轨都会自动播放。圆形按钮可暂停和继续当前页的循环动画。刷新或重新进入页面后会恢复播放，切到后台时会暂停。系统启用“减少动态效果”后，网站会显示静态画面并隐藏播放控件。
 
 导航和首页按钮的高光跟随指针移动。较大的桌面窗口中，导航会在滚动时停留在顶部。切换栏目时，导航选中标记滑向新栏目，旧内容先淡出，新内容轻轻上移，背景用 0.56 秒渐变到新色调。项目列表随滚动逐项显示，打开详情时标题会从列表移到页首。
 
@@ -25,7 +27,8 @@
 | 首页 | 移到玻璃叶片上，三片叶子会随指针摆动。按住拖动或用手指轻拨，松开后叶片会回弹。 |
 | 个人项目 | 移到波形上，按住拖动，松开后波纹向两侧传播。 |
 | 项目详情 | 滚动时顶部显示阅读进度。将鼠标移到数据行上可以高亮该行，移到项目截图上可以局部放大。 |
-| 个人随笔 | 轻点湖面泛起涟漪，纸船会驶向落点。横向拖动可以引导纸船。 |
+| 个人记录 | 轻点湖面泛起涟漪，纸船会驶向落点。横向拖动可以引导纸船。 |
+| 学习笔记、个人随笔 | 轻点书本翻页，轻点羽毛笔重新书写。也可以用 Tab 选中插画，按回车或空格操作。 |
 | 友情链接 | 左右拖动星轨，松手后卫星会逐渐回到原来的速度。轻点左右两侧可以改变转动方向。 |
 
 也可用 Tab 选中玻璃叶片、波形、湖面或星轨，再用方向键、空格或回车键操作。暂停动画时，插画也会暂停响应手势。
@@ -42,7 +45,9 @@
 | 项目列表与详情 | [projects/index.html](projects/index.html) 和 [projects](projects/) 下各项目目录中的 `index.html` |
 | 波形、列表和详情页动画 | [projects/projects.css](projects/projects.css) |
 | 详情页阅读进度和截图放大镜 | [projects/detail.js](projects/detail.js) |
-| 个人随笔与山水动画 | [notes/index.html](notes/index.html) 和 [notes/scene.css](notes/scene.css) |
+| 个人记录与山水动画 | [notes/index.html](notes/index.html) 和 [notes/scene.css](notes/scene.css) |
+| 学习笔记与个人随笔 | [notes/study/index.html](notes/study/index.html) 和 [notes/essays/index.html](notes/essays/index.html) |
+| 翻页与书写交互 | [notes/paper.js](notes/paper.js) |
 | 友链名录与星轨动画 | [links/index.html](links/index.html) 和 [links/scene.css](links/scene.css) |
 | 全站样式 | [styles.css](styles.css) |
 
