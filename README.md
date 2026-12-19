@@ -6,6 +6,8 @@
 
 个人记录下设[学习笔记](https://scallion7.github.io/notes/study/)和[个人随笔](https://scallion7.github.io/notes/essays/)。两个子栏目可以直接互相切换，原来的 `/notes/` 地址保留为个人记录总页。
 
+个人随笔按原来的三个系列分为[影评](https://scallion7.github.io/notes/essays/reviews/)、[影记](https://scallion7.github.io/notes/essays/photos/)和[碎语](https://scallion7.github.io/notes/essays/musings/)。点击标题可展开或收起全文，文末的「本篇链接」可用于分享单篇。日期旁的「编辑于」沿用原帖标注。
+
 全站默认跟随系统的明暗模式。浏览器会记住手动选择的主题和首页语言。禁用 JavaScript 时，首页同时显示两段介绍。
 
 ## 栏目配色
@@ -29,6 +31,7 @@
 | 项目详情 | 滚动时顶部显示阅读进度。将鼠标移到数据行上可以高亮该行，移到项目截图上可以局部放大。 |
 | 个人记录 | 轻点湖面泛起涟漪，纸船会驶向落点。横向拖动可以引导纸船。 |
 | 学习笔记、个人随笔 | 轻点书本翻页，轻点羽毛笔重新书写。也可以用 Tab 选中插画，按回车或空格操作。 |
+| 影评、影记、碎语 | 分别轻点场记板、相片或羽毛笔重播动画。 |
 | 友情链接 | 左右拖动星轨，松手后卫星会逐渐回到原来的速度。轻点左右两侧可以改变转动方向。 |
 
 也可用 Tab 选中玻璃叶片、波形、湖面或星轨，再用方向键、空格或回车键操作。暂停动画时，插画也会暂停响应手势。
@@ -47,11 +50,15 @@
 | 详情页阅读进度和截图放大镜 | [projects/detail.js](projects/detail.js) |
 | 个人记录与山水动画 | [notes/index.html](notes/index.html) 和 [notes/scene.css](notes/scene.css) |
 | 学习笔记与个人随笔 | [notes/study/index.html](notes/study/index.html) 和 [notes/essays/index.html](notes/essays/index.html) |
+| 随笔正文 | [影评](notes/essays/reviews/index.html)、[影记](notes/essays/photos/index.html)、[碎语](notes/essays/musings/index.html) |
+| 随笔排版、分类插画与单篇链接 | [notes/essays/essays.css](notes/essays/essays.css) 和 [notes/essays/essays.js](notes/essays/essays.js) |
 | 翻页与书写交互 | [notes/paper.js](notes/paper.js) |
 | 友链名录与星轨动画 | [links/index.html](links/index.html) 和 [links/scene.css](links/scene.css) |
 | 全站样式 | [styles.css](styles.css) |
 
 可在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 预览。提交到 `main` 后，GitHub Pages 会重新发布。
+
+添加随笔时，在对应分类的 `.essay-list` 里新增一个 `<details>`，为它设置唯一且稳定的 `id`，用同一值填写「本篇链接」的 `#` 锚点。默认仅第一篇带 `open`。记得更新分类页和个人随笔总页的篇数。
 
 首页的叶片、露珠和反光轮廓共用封面原图的 1448 × 1086 坐标。更换封面构图时，需要同步调整 `leaves.js` 中的 `stem`、`blades` 和 `droplets`，以及 `index.html` 中的 `.reflections` 路径。光影周期由 `home.css` 中的 `--cycle` 控制。
 
