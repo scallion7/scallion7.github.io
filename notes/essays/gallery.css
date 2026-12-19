@@ -16,18 +16,18 @@
 }
 .album a:focus-visible { z-index: 1; outline-offset: 1px; }
 .album img { height: 100%; object-fit: cover; }
-:is(.album-wide, .album-tall):not(.interactive) a { aspect-ratio: 1; }
-.album:not(.interactive) img { object-fit: contain; }
-.album.interactive .album-extra { display: none; }
+html:not(.has-gallery) :is(.album-wide, .album-tall) a { aspect-ratio: 1; }
+html:not(.has-gallery) .album img { object-fit: contain; }
+.has-gallery .album-extra { display: none; }
 
 /* Keep a 4:3 or 3:4 lead photograph and a contact sheet alongside it. */
-:is(.album-wide, .album-tall).interactive {
+.has-gallery :is(.album-wide, .album-tall) {
   aspect-ratio: 2;
   grid-template-rows: repeat(2, minmax(0, 1fr));
 }
-.album-wide.interactive { grid-template-columns: 2fr 1fr; }
-.album-tall.interactive { grid-template-columns: 1.2fr 1fr 1fr; }
-:is(.album-wide, .album-tall).interactive a:first-child { grid-row: span 2; }
+.has-gallery .album-wide { grid-template-columns: 2fr 1fr; }
+.has-gallery .album-tall { grid-template-columns: 1.2fr 1fr 1fr; }
+.has-gallery :is(.album-wide, .album-tall) a:first-child { grid-row: span 2; }
 .album-triptych a { aspect-ratio: 3 / 4; }
 .album-pages { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .album-pages a { aspect-ratio: 3 / 5; }
@@ -44,7 +44,7 @@
 }
 
 .album-count { display: none; }
-:is(.album-wide, .album-tall).interactive .album-count {
+.has-gallery :is(.album-wide, .album-tall) .album-count {
   display: flex;
   align-items: center;
   gap: .38rem;
@@ -195,7 +195,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 }
 @keyframes reveal-photo { from { opacity: 0; } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .viewer::backdrop, .album.interactive .album-count { background: #101314; }
+  .viewer::backdrop, .has-gallery .album .album-count { background: #101314; }
 }
 @media print {
   .viewer[open] { display: none; }

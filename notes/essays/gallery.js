@@ -2,6 +2,8 @@
 (() => {
   const viewer = document.createElement("dialog");
   if (!viewer.showModal) return;
+  // Set the grid before first layout so hidden previews never enter the viewport.
+  document.documentElement.classList.add("has-gallery");
   viewer.className = "viewer";
   viewer.setAttribute("aria-labelledby", "viewer-title");
   viewer.innerHTML = `
@@ -19,7 +21,6 @@
       <div class="viewer-strip"></div>
       <button class="viewer-next" aria-label="下一张"></button>
     </div>`;
-  document.body.append(viewer);
 
   const stage = viewer.querySelector(".viewer-stage");
   const zoom = viewer.querySelector(".viewer-zoom");
@@ -87,16 +88,18 @@
     show(photos.indexOf(link));
   }
 
-  for (const album of document.querySelectorAll(".album")) {
-    album.classList.add("interactive");
-    for (const link of album.querySelectorAll("a")) link.setAttribute("aria-haspopup", "dialog");
-    album.addEventListener("click", event => {
-      const link = event.target.closest("a");
-      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      open(album, link);
-    });
-  }
+  document.addEventListener("DOMContentLoaded", () => {
+    document.body.append(viewer);
+    for (const album of document.querySelectorAll(".album")) {
+      for (const link of album.querySelectorAll("a")) link.setAttribute("aria-haspopup", "dialog");
+      album.addEventListener("click", event => {
+        const link = event.target.closest("a");
+        if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        open(album, link);
+      });
+    }
+  });
 
   viewer.querySelector(".viewer-close").onclick = () => viewer.close();
   viewer.querySelector(".viewer-prev").onclick = () => show(index - 1);
