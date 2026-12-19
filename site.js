@@ -121,18 +121,34 @@
       const y = (event.clientY - rect.top) / rect.height;
       glint.style.transform = "translate(" + x * 100 + "%," + y * 100 + "%)";
       glint.style.opacity = "1";
+      art.style.setProperty("--spark-x", (x - .5) * 26 + "%");
+      art.style.setProperty("--spark-y", (y - .5) * 24 + "%");
     }
     art.addEventListener("pointerdown", illuminate);
     art.addEventListener("pointermove", illuminate);
     for (const type of ["pointerleave", "pointercancel", "pointerup"]) {
       art.addEventListener(type, event => {
         glint.style.opacity = "0";
+        art.style.removeProperty("--spark-x");
+        art.style.removeProperty("--spark-y");
         if (type === "pointerup" && event.pointerType === "touch" &&
             !reduced.matches && root.dataset.paused !== "true") {
           glint.animate([{ opacity: .9 }, { opacity: 0 }], { duration: 700, easing: "ease-out" });
         }
       });
     }
+  }
+
+  // The glint belongs to the control the pointer is over, even on touch.
+  function lightGlass(surface) {
+    function follow(event) {
+      if (reduced.matches) return;
+      const box = surface.getBoundingClientRect();
+      surface.style.setProperty("--light-at", (event.clientX - box.left) + "px " + (event.clientY - box.top) + "px");
+    }
+    surface.addEventListener("pointerdown", follow);
+    surface.addEventListener("pointermove", follow);
+    surface.addEventListener("pointerleave", () => surface.style.removeProperty("--light-at"));
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -143,6 +159,7 @@
       const updateMotion = setupMotion(scene);
       if (document.body.classList.contains("home")) setupHome(updateMotion);
     }
+    document.querySelectorAll(".masthead, .hero-actions a, .motion-toggle").forEach(lightGlass);
     if (document.querySelector(".project-list")) revealProjects();
   });
 

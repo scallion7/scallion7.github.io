@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafbf6">
+  <meta name="theme-color" content="#f6f9f8">
   <title>scallion7 · 个人主页</title>
   <meta name="description" content="北京邮电大学计算机科学专业｜2025届本科，硕士在读｜研究强化学习，探索大语言模型。">
   <link rel="canonical" href="https://scallion7.github.io/">
@@ -17,12 +17,11 @@
   <meta property="og:image:width" content="1448">
   <meta property="og:image:height" content="1086">
   <link rel="icon" type="image/png" href="/assets/mark.png">
-  <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/InstrumentSerif-Regular.ttf" crossorigin>
   <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/InstrumentSerif-Italic.ttf" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=9">
-  <link rel="stylesheet" href="/home.css?v=5">
-  <script src="/site.js?v=4"></script>
-  <script defer src="/leaves.js?v=2"></script>
+  <link rel="stylesheet" href="/styles.css?v=10">
+  <link rel="stylesheet" href="/home.css?v=6">
+  <script src="/site.js?v=5"></script>
+  <script defer src="/leaves.js?v=3"></script>
   <script>
     function followOldProjectLink() {
       if (location.hash === "#projects") location.replace("/projects/");
@@ -48,7 +47,6 @@
       <div class="site-tools">
         <div class="language" role="group" aria-label="首页语言 / Language">
           <button type="button" data-lang="zh-CN" lang="zh-CN" aria-pressed="true">中文</button>
-          <span aria-hidden="true">/</span>
           <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
         </div>
       </div>
@@ -63,12 +61,20 @@
           <p class="intro" lang="zh-CN"><span>北京邮电大学计算机科学专业</span><b>｜</b><span>2025届本科，硕士在读</span><b>｜</b><span>研究强化学习，探索大语言模型。</span></p>
           <p class="intro" lang="en"><span>Computer Science at BUPT</span><b> | </b><span>B.S. ’25, M.S. student</span><b> | </b><span>Researching reinforcement learning and exploring large language models.</span></p>
         </div>
-        <a class="profile-link" href="https://github.com/scallion7" lang="en">
-          GitHub
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-            <path d="M5 19 19 5M5 5h14v14"/>
-          </svg>
-        </a>
+        <div class="hero-actions">
+          <a class="projects-link" href="/projects/">
+            <span data-en="Projects">个人项目</span>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 12h17m-7-7 7 7-7 7"/>
+            </svg>
+          </a>
+          <a class="profile-link" href="https://github.com/scallion7" lang="en">
+            GitHub
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 19 19 5M5 5h14v14"/>
+            </svg>
+          </a>
+        </div>
       </div>
       <div class="hero-art">
         <img src="assets/scallion-glass.jpg"
@@ -78,6 +84,10 @@
              lang="zh-CN" alt="三片半透明的绿色玻璃像葱叶一样舒展，在浅色台面上投下细长的影子。">
         <svg class="reflections motion-art" viewBox="0 0 1448 1086" fill="none" aria-hidden="true">
           <defs>
+            <filter id="dew-lens" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+              <feImage width="1" height="1" preserveAspectRatio="none" result="lens"/>
+              <feDisplacementMap in="SourceGraphic" in2="lens" scale=".7" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
             <!-- The photo, highlights and shadow share the source image's coordinate system. -->
             <clipPath id="blades">
               <path d="M110 923C150 899 195 893 270 822S424 598 619 493Q750 415 955 361C1051 275 1233 216 1313 200Q1342 195 1327 219C1198 417 986 444 828 495C605 615 411 748 263 894Q182 942 110 923Z"/>

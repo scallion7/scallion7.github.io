@@ -234,7 +234,52 @@
     };
   }
 
-  // Project the glint masks and travelling rim lights through the very same joints.
+  // A single small optical map for all sizes. Red and green encode the
+  // horizontal and vertical pull toward the centre of the droplet.
+  function makeLens() {
+    if (!CSS.supports("backdrop-filter", 'url("#dew-lens")')) return;
+    const map = document.createElement("canvas");
+    const size = map.width = map.height = 128;
+    const ctx = map.getContext("2d");
+    if (!ctx) return;
+    const field = ctx.createImageData(size, size);
+    for (let i = 0; i < size * size; i++) {
+      const x = (i % size + .5) / size * 2 - 1;
+      const y = (Math.floor(i / size) + .5) / size * 2 - 1;
+      const depth = Math.sqrt(Math.max(0, 1 - x * x - y * y));
+      const bend = 127 * (1 - .48 * depth);
+      field.data[4 * i] = 128 - x * bend;
+      field.data[4 * i + 1] = 128 - y * bend;
+      field.data[4 * i + 3] = 255;
+    }
+    ctx.putImageData(field, 0, 0);
+    art.querySelector("#dew-lens feImage").setAttribute("href", map.toDataURL());
+    art.style.setProperty("--lens", 'url("#dew-lens")');
+  }
+
+  function dew(x, y, diameter, blade) {
+    const drop = document.createElement("span");
+    drop.className = "dew";
+    drop.setAttribute("aria-hidden", "true");
+    drop.style.width = diameter / width * 100 + "%";
+    art.append(drop);
+    const p = [x, y];
+    function place(project) {
+      const [px, py] = project ? project(p, blade) : p;
+      drop.style.left = px / width * 100 + "%";
+      drop.style.top = py / height * 100 + "%";
+    }
+    place();
+    return place;
+  }
+  const droplets = [
+    dew(1055, 348, 168, blades[0]),
+    dew(936, 641, 83, blades[2]),
+    dew(605, 370, 58)
+  ];
+  makeLens();
+
+  // The highlights and droplets follow the same joints as the leaf mesh.
   function reflections() {
     const contours = [...art.querySelectorAll("#blades path, .rim")].map((path, i) => {
       const length = path.getTotalLength();
@@ -246,6 +291,7 @@
       return { path, points, blade: blades[i % 3], original: path.getAttribute("d") };
     });
     return project => {
+      for (const place of droplets) place(project);
       for (const { path, points, blade, original } of contours) {
         if (!project) { path.setAttribute("d", original); continue; }
         let d = "";
