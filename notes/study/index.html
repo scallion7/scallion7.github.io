@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcf8f0">
   <title>学习笔记 · 个人记录 · scallion7</title>
-  <meta name="description" content="scallion7 的学习笔记，记录论文阅读中的问题、推演和实验。">
+  <meta name="description" content="scallion7 的学习笔记，按递归自我改进（RSI）和强化学习（RL）分类。">
   <link rel="canonical" href="https://scallion7.github.io/notes/study/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="学习笔记 · 个人记录 · scallion7">
-  <meta property="og:description" content="scallion7 的学习笔记，记录论文阅读中的问题、推演和实验。">
+  <meta property="og:description" content="scallion7 的学习笔记，按递归自我改进（RSI）和强化学习（RL）分类。">
   <meta property="og:url" content="https://scallion7.github.io/notes/study/">
   <meta property="og:image" content="https://scallion7.github.io/assets/scallion-glass.jpg">
   <meta property="og:image:alt" content="由三片葱叶般的绿色玻璃组成的雕塑">
@@ -20,7 +20,7 @@
   <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/InstrumentSerif-Regular.ttf" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=10">
   <link rel="stylesheet" href="/notes/scene.css?v=3">
-  <link rel="stylesheet" href="/notes/study/study.css?v=1">
+  <link rel="stylesheet" href="/notes/study/study.css?v=2">
   <script src="/site.js?v=5"></script>
   <script defer src="/notes/paper.js?v=1"></script>
 </head>
@@ -50,6 +50,20 @@
         <a href="/notes/essays/">个人随笔 <span aria-hidden="true">→</span></a>
       </nav>
     </header>
+    <nav class="record-choices study-choices" aria-label="学习笔记分类">
+      <a href="/notes/study/rsi/">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15a11 11 0 0 1 19-6l3 4m0-7v7h-7M27 17a11 11 0 0 1-19 6l-3-4m0 7v-7h7"/><path d="m12 16 3 3 5-6"/></svg>
+        递归自我改进 <span lang="en">RSI</span>
+        <span class="count">1 篇</span>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+      </a>
+      <a class="rl" href="/notes/study/rl/">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="6" cy="24" r="3"/><path d="M9 24h5a4 4 0 0 0 4-4v-2a4 4 0 0 1 4-4h3M25 25V5l-9 4 9 3"/></svg>
+        强化学习 <span lang="en">RL</span>
+        <span class="count">0 篇</span>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+      </a>
+    </nav>
     <div class="study-shelf">
       <div class="scene paper" data-ambient>
         <button type="button" class="paper-art" aria-label="翻动书页" disabled>
@@ -80,7 +94,7 @@
       </div>
       <div class="study-list">
         <article>
-          <p class="eyebrow"><time datetime="2026-12-22">2026.12.22</time> · 论文笔记</p>
+          <p class="eyebrow"><time datetime="2026-12-22">2026.12.22</time> · <a href="/notes/study/rsi/">RSI</a> · 论文笔记</p>
           <h2><a href="/notes/study/roversi/"><span lang="en">RoVeRSI</span>一条新规则，凭什么留下来？</a></h2>
           <p>一次误点，可能让邮件助手把以后的账单都送进垃圾箱。微软的 RoVeRSI 用后续任务检验新规则，也给已经生效的规则留了撤回的机会。</p>
           <div class="study-links">

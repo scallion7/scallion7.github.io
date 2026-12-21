@@ -1,5 +1,25 @@
 /* Keep the animated book and note list on the same spread. */
 .study { --accent: var(--tone); }
+.study.rl, .study-choices .rl { --tone: #3d627c; }
+[data-theme="dark"] :is(.study.rl, .study-choices .rl) { --tone: #a8cee9; }
+.study-category { --haze: color-mix(in srgb, var(--tone) 8%, var(--paper)); }
+.study-choices span[lang], .study-category h1 span { color: var(--tone); }
+.study-choices span[lang] { font-size: .9em; }
+.study-choices .count { margin-left: auto; font: 400 .9rem/1.6 var(--body); color: var(--quiet); white-space: nowrap; }
+.study-choices .arrow { margin-left: 0; }
+.study-category .record-head a[aria-label] { min-width: 2.75rem; justify-content: center; }
+.study-category .record-head a[aria-current], .eyebrow a:hover {
+  color: var(--tone);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .4em;
+}
+.study-links nav { display: flex; align-items: center; gap: .5rem; }
+.study-links nav > span { color: var(--quiet); }
+.study-links nav a { display: inline-block; }
+.study-list .empty-state { margin-top: .9rem; font-size: 1.1rem; }
+.study-choices + .study-shelf { padding-block: clamp(1.5rem, 4vh, 3rem); }
+.study-choices + .study-shelf .study-list h2 span { font-size: clamp(3.3rem, 5vw, 4.6rem); }
 .study-shelf {
   flex: 1;
   display: grid;
@@ -118,12 +138,46 @@
 .scale { font-size: .82rem; color: var(--quiet); }
 .noise-demo p { margin-top: .85rem; color: var(--secondary); font-size: .96rem; }
 
+/* Replay and pause use the same controls as the book on the study index. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .rsi .feedback { transform-origin: 240px 120px; animation: review-loop var(--cycle) var(--ease) infinite; }
+  .js .rsi .check { stroke-dasharray: 1; animation: approve-rule var(--cycle) infinite; }
+  .js .rl .piece { animation: grid-walk var(--cycle) ease-in-out infinite; }
+  .js .rl .goal { transform-origin: 358px 60px; animation: reach-goal var(--cycle) infinite; }
+}
+@keyframes review-loop {
+  0% { transform: rotate(0); }
+  45%, 100% { transform: rotate(180deg); }
+}
+@keyframes approve-rule {
+  0%, 28%, 100% { stroke-dashoffset: 1; }
+  40%, 93% { stroke-dashoffset: 0; }
+}
+@keyframes grid-walk {
+  0%, 92%, 100% { transform: translate(0, 0); }
+  12% { transform: translate(60px, 0); }
+  24% { transform: translate(60px, -60px); }
+  36% { transform: translate(120px, -60px); }
+  48% { transform: translate(120px, -120px); }
+  60% { transform: translate(180px, -120px); }
+  72%, 89% { transform: translate(240px, -120px); }
+  0%, 84%, 100% { opacity: 1; }
+  89%, 92% { opacity: 0; }
+}
+@keyframes reach-goal {
+  0%, 69%, 85%, 100% { transform: rotate(0); }
+  74% { transform: rotate(12deg); }
+  79% { transform: rotate(-5deg); }
+}
+
 @media (max-width: 820px) {
+  .study-choices a { gap: .55rem; padding-inline: 1rem; font-size: 1.08rem; }
+  .study-choices + .study-shelf { padding-top: .6rem; gap: .9rem; }
   .study-shelf { grid-template-columns: 1fr; align-content: start; gap: 1.65rem; padding-top: .75rem; }
   .study-shelf .paper { flex-direction: row; }
   .study-shelf .paper-art { width: min(58%, 16rem); }
   .study-shelf .motion-toggle { position: absolute; right: .25rem; bottom: .25rem; }
-  .study-list h2 span { font-size: 3rem; }
+  .study-list h2 span, .study-choices + .study-shelf .study-list h2 span { font-size: 3rem; }
   .reading .notebook { grid-template-columns: minmax(0, 1fr); padding-top: .8rem; gap: 1.45rem; }
   .reading .note-index {
     position: static;
@@ -138,7 +192,16 @@
   .study-head h1 span { width: 100%; }
   .study-prose { max-width: none; }
 }
+@media (max-width: 680px) {
+  .study-choices { grid-template-columns: 1fr; gap: .6rem; }
+  .study-choices a { min-height: 3.75rem; padding: .7rem .95rem; }
+  .study-category .record-head { flex-direction: column; align-items: stretch; gap: .75rem; }
+  .study-category .record-head nav { justify-content: space-between; }
+}
 @media (max-width: 520px) {
+  .study-category .record-head h1 { font-size: min(10.4vw, 2.35rem); }
+  .study-choices a { letter-spacing: 0; font-size: 1rem; gap: .45rem; }
+  .study-head .study-links { font-size: .875rem; gap: .4rem; }
   .study-list h2 { font-size: clamp(1.25rem, 6vw, 1.4rem); }
   .study-head { padding-bottom: 1.15rem; }
   .study-head h1 { margin: .65rem 0 .9rem; font-size: clamp(1.28rem, 5.6vw, 1.65rem); }

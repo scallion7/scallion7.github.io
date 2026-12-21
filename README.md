@@ -6,6 +6,8 @@
 
 个人记录下设[学习笔记](https://scallion7.github.io/notes/study/)和[个人随笔](https://scallion7.github.io/notes/essays/)。两个子栏目可以直接互相切换，原来的 `/notes/` 地址保留为个人记录总页。
 
+学习笔记分为[递归自我改进（RSI）](https://scallion7.github.io/notes/study/rsi/)和[强化学习（RL）](https://scallion7.github.io/notes/study/rl/)。分类页可以互相切换，点击插画可重播规则验证或网格寻路动画。
+
 个人随笔按原来的三个系列分为[影评](https://scallion7.github.io/notes/essays/reviews/)、[影记](https://scallion7.github.io/notes/essays/photos/)和[碎语](https://scallion7.github.io/notes/essays/musings/)。点击标题可展开或收起全文，文末的「本篇链接」可用于分享单篇。日期旁的「编辑于」沿用原帖标注。
 
 全站默认跟随系统的明暗模式。浏览器会记住手动选择的主题和首页语言。禁用 JavaScript 时，首页同时显示两段介绍。
@@ -50,6 +52,7 @@
 | 详情页阅读进度和截图放大镜 | [projects/detail.js](projects/detail.js) |
 | 个人记录与山水动画 | [notes/index.html](notes/index.html) 和 [notes/scene.css](notes/scene.css) |
 | 学习笔记与个人随笔 | [notes/study/index.html](notes/study/index.html) 和 [notes/essays/index.html](notes/essays/index.html) |
+| 学习笔记分类 | [递归自我改进](notes/study/rsi/index.html) 和 [强化学习](notes/study/rl/index.html) |
 | 学习笔记正文与下载 | [RoVeRSI 网页版](notes/study/roversi/index.html) 和 [Markdown 版](notes/study/roversi/RoVeRSI.md) |
 | 笔记排版与误标率演算 | [study.css](notes/study/study.css) 和 [noise.js](notes/study/roversi/noise.js) |
 | 随笔正文 | [影评](notes/essays/reviews/index.html)、[影记](notes/essays/photos/index.html)、[碎语](notes/essays/musings/index.html) |
@@ -61,7 +64,7 @@
 
 可在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 预览。提交到 `main` 后，GitHub Pages 会重新发布。
 
-学习笔记按篇存放在 `notes/study/` 下的独立目录中。更新正文时同步修改网页和 Markdown 文件，交互示例的结论也写入正文，方便离线阅读。
+学习笔记按篇存放在 `notes/study/` 下的独立目录中，分类变化时保留文章地址。新增笔记时更新对应分类页、学习笔记总页的篇数和最新笔记。更新正文时同步修改网页和 Markdown 文件，交互示例的结论也写入正文，方便离线阅读。
 
 添加随笔时，在对应分类的 `.essay-list` 里新增一个 `<details>`，为它设置唯一且稳定的 `id`，用同一值填写「本篇链接」的 `#` 锚点。默认仅第一篇带 `open`。记得更新分类页和个人随笔总页的篇数。
 
