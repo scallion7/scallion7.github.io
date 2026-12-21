@@ -50,6 +50,8 @@
 | 详情页阅读进度和截图放大镜 | [projects/detail.js](projects/detail.js) |
 | 个人记录与山水动画 | [notes/index.html](notes/index.html) 和 [notes/scene.css](notes/scene.css) |
 | 学习笔记与个人随笔 | [notes/study/index.html](notes/study/index.html) 和 [notes/essays/index.html](notes/essays/index.html) |
+| 学习笔记正文与下载 | [RoVeRSI 网页版](notes/study/roversi/index.html) 和 [Markdown 版](notes/study/roversi/RoVeRSI.md) |
+| 笔记排版与误标率演算 | [study.css](notes/study/study.css) 和 [noise.js](notes/study/roversi/noise.js) |
 | 随笔正文 | [影评](notes/essays/reviews/index.html)、[影记](notes/essays/photos/index.html)、[碎语](notes/essays/musings/index.html) |
 | 随笔排版、分类插画与单篇链接 | [notes/essays/essays.css](notes/essays/essays.css) 和 [notes/essays/essays.js](notes/essays/essays.js) |
 | 随笔配图与看图操作 | [assets/essays](assets/essays/)、[gallery.css](notes/essays/gallery.css) 和 [gallery.js](notes/essays/gallery.js) |
@@ -58,6 +60,8 @@
 | 全站样式 | [styles.css](styles.css) |
 
 可在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1` 预览。提交到 `main` 后，GitHub Pages 会重新发布。
+
+学习笔记按篇存放在 `notes/study/` 下的独立目录中。更新正文时同步修改网页和 Markdown 文件，交互示例的结论也写入正文，方便离线阅读。
 
 添加随笔时，在对应分类的 `.essay-list` 里新增一个 `<details>`，为它设置唯一且稳定的 `id`，用同一值填写「本篇链接」的 `#` 锚点。默认仅第一篇带 `open`。记得更新分类页和个人随笔总页的篇数。
 
