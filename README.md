@@ -6,7 +6,7 @@
 
 个人记录下设[学习笔记](https://scallion7.github.io/notes/study/)和[个人随笔](https://scallion7.github.io/notes/essays/)。两个子栏目可以直接互相切换，原来的 `/notes/` 地址保留为个人记录总页。
 
-学习笔记分为[递归自我改进（RSI）](https://scallion7.github.io/notes/study/rsi/)和[强化学习（RL）](https://scallion7.github.io/notes/study/rl/)。分类页可以互相切换，点击插画可重播规则验证或网格寻路动画。
+学习笔记分为[递归自我改进（RSI）](https://scallion7.github.io/notes/study/rsi/)、[强化学习（RL）](https://scallion7.github.io/notes/study/rl/)和[国央企秋招](https://scallion7.github.io/notes/study/autumn/)。分类页可以互相切换，点击插画可重播规则验证或网格寻路动画。
 
 个人随笔按原来的三个系列分为[影评](https://scallion7.github.io/notes/essays/reviews/)、[影记](https://scallion7.github.io/notes/essays/photos/)和[碎语](https://scallion7.github.io/notes/essays/musings/)。点击标题可展开或收起全文，文末的「本篇链接」可用于分享单篇。日期旁的「编辑于」沿用原帖标注。
 

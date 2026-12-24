@@ -224,3 +224,18 @@
   .study-prose { max-width: none; }
   .study-prose table { break-inside: avoid; }
 }
+
+.study.autumn, .study-choices .autumn { --tone: #904d29; }
+[data-theme="dark"] :is(.study.autumn, .study-choices .autumn) { --tone: #efb388; }
+.study-category .record-head nav, .reading-page .study-links { flex-wrap: wrap; row-gap: .5rem; }
+@media (min-width: 1100px) {
+  .study-choices { grid-template-columns: 1.2fr 1fr 1fr; }
+  .study-choices a { padding-inline: 1rem; gap: .65rem; }
+}
+@media (min-width: 681px) and (max-width: 1099px) {
+  .study-choices .autumn { grid-column: 1 / -1; }
+}
+@media (min-width: 821px) {
+  .study-shelf:has(article + article) { align-items: start; }
+  .study-shelf:has(article + article) .paper { position: sticky; top: 25vh; }
+}
