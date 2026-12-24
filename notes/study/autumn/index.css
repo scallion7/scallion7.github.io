@@ -1,0 +1,195 @@
+/* Cover and contents of the autumn collection. */
+.inner-page { padding-block: .85rem 0; }
+.autumn-cover {
+  position: relative;
+  align-items: center;
+  min-height: clamp(12.8rem, 18.6vw, 15.6rem);
+  padding-block: 1rem 2rem;
+}
+.cover-copy { position: relative; z-index: 1; }
+.cover-copy nav, .cover-copy a, .cover-copy p, .cover-copy time, .download {
+  display: flex;
+  align-items: center;
+}
+.cover-copy nav { gap: .15rem; font-size: .9rem; color: var(--quiet); }
+.cover-copy a { min-height: 2.75rem; gap: .5rem; }
+.cover-copy a:first-child { color: var(--tone); margin-right: .25rem; }
+.cover-copy a + a { justify-content: center; min-width: 2.5rem; }
+.cover-copy a:first-child::after {
+  content: "";
+  width: 1px;
+  height: .9rem;
+  margin-left: .65rem;
+  background: var(--line);
+}
+.cover-copy a:hover { text-decoration: underline; text-underline-offset: .28em; }
+.cover-copy svg, .chapters svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+.cover-copy h1 { margin: .4rem 0 1.1rem; letter-spacing: .035em; }
+.cover-copy p { gap: .7rem; color: var(--tone); font-size: .95rem; letter-spacing: .045em; }
+.cover-copy time { gap: .8rem; font-size: .86rem; color: var(--quiet); letter-spacing: .055em; }
+.cover-copy time::before { content: ""; width: 2rem; height: 1px; background: currentColor; opacity: .55; }
+
+/* Place the drawing on the same horizon as the heading rule. */
+.panorama {
+  --cycle: 13s;
+  --distance: #897159;
+  --branch: #70513e;
+  --bark: #76452f;
+  --copper: #bd9661;
+  --patina: #728477;
+  --roof: #364e48;
+  --lit: #fff1cf;
+  --stone: #dec095;
+  --trim: #a07855;
+  --portico: #906748;
+  --window: #544b3d;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 65%;
+  padding: 0;
+}
+[data-theme="dark"] .panorama {
+  --distance: #b59670;
+  --branch: #c2976f;
+  --bark: #522e21;
+  --copper: #d39652;
+  --patina: #58746d;
+  --roof: #243c38;
+  --lit: #d8ac76;
+  --stone: #9d7756;
+  --trim: #4e372a;
+  --portico: #392f28;
+  --window: #ffcf7e;
+}
+[data-theme="dark"] .grove { filter: brightness(.8); }
+.panorama .paper-art {
+  width: 100%;
+  background: none;
+  border-radius: 0;
+}
+.panorama .motion-art {
+  mask-image: linear-gradient(90deg, transparent, black 24% 87%, transparent);
+}
+.panorama .motion-toggle { bottom: auto; top: 12%; right: 0; }
+.drift {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(.76) rotate(-32deg);
+}
+g:nth-child(2) > .drift { fill: #c88419; transform: rotate(45deg) scale(.58); }
+g:nth-child(3) > .drift { fill: #bd6125; transform: rotate(31deg) scale(.66); }
+.panorama .paper-art:enabled:is(:hover, :focus-visible, :active) { transform: none; }
+
+/* The heading link covers its row, except for the separate download link. */
+.chapters article {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(3.2rem, 5vw, 4.6rem) minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.4rem);
+  padding: clamp(1.15rem, 2.75svh, 1.9rem) .45rem;
+}
+.chapters article + article { border-top: 1px solid var(--line); }
+.number {
+  font: italic 400 clamp(2.25rem, 3.35vw, 3rem)/1 var(--display);
+  color: var(--tone);
+  letter-spacing: -.035em;
+}
+.synopsis h2 {
+  font: 550 clamp(1.35rem, 2vw, 1.75rem)/1.45 var(--display);
+  text-wrap: pretty;
+}
+/* Keep short phrases together at the mobile line breaks. */
+.synopsis span { display: inline-block; max-width: 100%; }
+.synopsis p {
+  margin-top: .3rem;
+  font-size: clamp(.94rem, 1.2vw, 1rem);
+  line-height: 1.75;
+  color: var(--secondary);
+  text-wrap: pretty;
+}
+.synopsis a::after { content: ""; position: absolute; inset: 0; }
+.synopsis a:is(:hover, :focus-visible) { color: var(--tone); }
+.download {
+  position: relative;
+  gap: .45rem;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding-inline: .7rem;
+  color: var(--quiet);
+  font-size: .875rem;
+  border-radius: 1.5rem;
+}
+.download svg { width: 1.15rem; }
+.download:is(:hover, :focus-visible) { color: var(--tone); background: var(--glass); }
+.open { width: 2rem; color: var(--tone); pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .synopsis a, .download, .open, .cover-copy svg {
+    transition: transform .38s var(--ease), color .25s, background-color .25s;
+  }
+  .cover-copy a:hover svg { transform: translateX(-3px); }
+  article:has(.synopsis a:is(:hover, :focus-visible)) .open { transform: translateX(6px); }
+  .js .panorama .clouds { animation: autumn-mist var(--cycle) ease-in-out infinite alternate; }
+  .js .panorama .birds { animation: autumn-flight var(--cycle) linear infinite; }
+  .js .drift { animation: autumn-wind var(--cycle) ease-in-out infinite; }
+  .js g:nth-child(2) > .drift { animation-delay: -7s; }
+  .js g:nth-child(3) > .drift { animation-delay: -4s; }
+}
+@keyframes autumn-mist { to { transform: translateX(30px); } }
+@keyframes autumn-flight {
+  0%, 100% { opacity: 0; }
+  0% { transform: translate(-40px, 10px); }
+  12%, 81% { opacity: 1; }
+  100% { transform: translate(84px, -22px); }
+}
+@keyframes autumn-wind {
+  0%, 100% { opacity: 0; }
+  0% { translate: 28px -27px; rotate: -30deg; }
+  14%, 74% { opacity: 1; }
+  35% { translate: -31px 6px; rotate: 80deg; }
+  54% { translate: -19px 26px; rotate: 12deg; }
+  100% { translate: -71px 66px; rotate: 140deg; }
+}
+
+@media (max-width: 960px) {
+  .panorama { width: 61%; }
+  .panorama .motion-toggle { top: -12%; }
+  .cover-copy p { font-size: .88rem; gap: .5rem; }
+  .cover-copy time { font-size: .8rem; gap: .55rem; }
+  .cover-copy time::before { width: 1.4rem; }
+  .chapters article { gap: 1rem; padding-inline: 0; }
+  .download { padding-inline: .3rem; }
+  .open { width: 1.6rem; }
+}
+@media (max-width: 760px) {
+  .chapters article {
+    grid-template-columns: 1.65rem minmax(0, 1fr) 1.25rem;
+    gap: 0 .55rem;
+    align-items: start;
+    padding-block: 1.25rem .6rem;
+  }
+  .number { font-size: 1.75rem; }
+  .synopsis { display: contents; }
+  .synopsis h2 { font-size: clamp(1.125rem, 4.78vw, 1.32rem); line-height: 1.5; }
+  .synopsis p { grid-column: 2 / -1; font-size: .92rem; margin-top: .48rem; text-wrap: balance; }
+  .download { grid-column: 2; justify-self: start; padding: 0; font-size: .82rem; }
+  .open { grid-area: 1 / 3; margin-top: .25rem; width: 100%; }
+}
+@media (max-width: 640px) {
+  .inner-page { padding-top: .7rem; }
+  .autumn-cover { min-height: 0; padding-block: 0 29vw; }
+  .cover-copy nav { font-size: .85rem; }
+  .cover-copy h1 { margin: .45rem 0 .7rem; }
+  .cover-copy p { font-size: .84rem; gap: .45rem; }
+  .panorama { width: 100%; }
+  .panorama .motion-toggle { top: -4.75rem; z-index: 1; }
+  .panorama .motion-art { mask-image: linear-gradient(90deg, transparent, black 15% 89%, transparent); }
+}
