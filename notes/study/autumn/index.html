@@ -21,9 +21,9 @@
   <link rel="stylesheet" href="/styles.css?v=10">
   <link rel="stylesheet" href="/notes/scene.css?v=3">
   <link rel="stylesheet" href="/notes/study/study.css?v=3">
-  <link rel="stylesheet" href="/notes/study/autumn/index.css?v=1">
+  <link rel="stylesheet" href="/notes/study/autumn/index.css?v=2">
   <script src="/site.js?v=5"></script>
-  <script defer src="/notes/paper.js?v=1"></script>
+  <script defer src="/notes/study/autumn/headquarters.js?v=1"></script>
 </head>
 <body class="study autumn study-category">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -58,7 +58,12 @@
         <p>银行总行<span aria-hidden="true">·</span>4 篇笔记<time datetime="2026-12-24">2026.12.24</time></p>
       </div>
       <div class="scene panorama" data-ambient>
-        <button type="button" class="paper-art" aria-label="重播秋景动画" disabled>
+        <button type="button" class="paper-art" aria-label="中国工商银行总行" disabled>
+          <span class="inscription" aria-hidden="true">
+            <span class="bank-name">中国工商银行</span>
+            <span class="bank-short">工商银行</span>
+            <span class="seal">总行</span>
+          </span>
           <svg class="motion-art" viewBox="0 0 800 260" aria-hidden="true">
             <defs>
               <linearGradient id="fog" x2="0%" y2="100%">
@@ -71,9 +76,16 @@
               <radialGradient id="glow">
                 <stop stop-color="#eca44a" stop-opacity=".24"/><stop offset="1" stop-color="#efa456" stop-opacity="0"/>
               </radialGradient>
-              <linearGradient id="bronze">
-                <stop stop-color="var(--copper)"/><stop offset=".28" stop-color="var(--patina)"/>
-                <stop offset="1" stop-color="var(--roof)"/>
+              <linearGradient id="glass" x2=".2" y2="1">
+                <stop stop-color="var(--sky)"/><stop offset=".54" stop-color="var(--jade)"/>
+                <stop offset="1" stop-color="var(--deep)"/>
+              </linearGradient>
+              <linearGradient id="atrium">
+                <stop stop-color="var(--deep)"/><stop offset=".28" stop-color="var(--jade)"/>
+                <stop offset=".66" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--deep)"/>
+              </linearGradient>
+              <linearGradient id="sunlit" x2=".74" y2=".6">
+                <stop stop-color="var(--lit)"/><stop offset="1" stop-color="var(--stone)"/>
               </linearGradient>
               <linearGradient id="marble">
                 <stop stop-color="var(--stone)"/><stop offset=".52" stop-color="var(--lit)"/>
@@ -100,32 +112,136 @@
                 <path fill="var(--bark)" d="M-2 0Q0-16-4-29L-23-48-5-34-12-62-1-32 5-73 2-43 20-64 11-49 31-54 9-46 2-38 2-24 24-37 2-21Q1-10 2 0Z"/>
                 <path d="M-15-39-26-41M-8-44-24-61M-4-42 2-56M-15-52-17-67M5-46 17-75M9-29 25-49M14-33 26-34" fill="none" stroke="var(--bark)" opacity=".64" stroke-width=".9"/>
               </g>
-              <g id="gable-window">
-                <path fill="var(--window)" d="M-6 0v-33a6 6 0 0 1 12 0V0Z"/>
-                <path d="M-9 0v-33a9 9 0 0 1 18 0V0M-10-31h20M-10 0h20" fill="none" stroke="var(--trim)" stroke-width="1.2"/>
-                <path d="M0 0v-38M-6-26H6M-6-13H6" fill="none" stroke="var(--stone)" stroke-width=".9"/>
+              <!-- Window grids share the palette of the sky and the autumn light. -->
+              <pattern id="panes" width="22" height="16" patternUnits="userSpaceOnUse">
+                <path d="M0 0V16M5.5 0V16M11 0V16M16.5 0V16M0 8H22M0 16H22" fill="none" stroke="var(--lit)" opacity=".58" stroke-width=".8"/>
+                <path d="M0 0H22M0 8H22M0 0V16" stroke="var(--deep)" opacity=".55"/>
+              </pattern>
+              <pattern id="lamps" width="66" height="48" patternUnits="userSpaceOnUse">
+                <path fill="var(--lamp)" d="M1 1h9v5H1ZM23 33h4v5h-4ZM45 25h14v4H45ZM12 9h4v5h-4ZM56 41h9v4h-9Z"/>
+              </pattern>
+              <g id="steps">
+                <path fill="var(--deep)" d="M-48 225H48L56 233H-56Z"/>
+                <path d="M-48 225H48M-51 228H51M-54 231H54" stroke="var(--lit)" stroke-width="1.7"/>
               </g>
-              <g id="bay">
-                <use href="#gable-window" y="-9"/>
-                <path d="M-6-59v-17H6v17Z" fill="var(--window)"/>
-                <path d="M-8-59H8M-8-77H8" stroke="var(--trim)" stroke-width="2"/>
-                <path d="M0-59v-17M-6-70H6" stroke="var(--stone)" stroke-width=".9"/>
+              <g id="flag">
+                <path d="M0 0V-69" stroke="var(--lit)" stroke-width="2"/>
+                <path d="M1 0V-69" stroke="var(--deep)" stroke-width=".85"/>
+                <circle cy="-69" r="1.45" fill="#cc8c49"/>
+                <path d="M-1-67C-10-62-12-70-22-64L-24-52C-13-58-11-50-1-55Z" fill="#bc4930"/>
+                <path d="M-2-65.5l-4 .9v3l4-.6Z" fill="#ffc96d"/>
               </g>
-              <g id="wing">
-                <path fill="var(--roof)" d="M0-91h119l-7-12H0Z"/>
-                <path fill="url(#marble)" d="M0 0v-92h118V0Z"/>
-                <path fill="var(--trim)" d="M0-89h118v4H0ZM0-4h118V0H0ZM0-53h118v3H0Z"/>
-                <path fill="var(--lit)" d="M0-94h122v5H0ZM0-55h119v2H0ZM0-7h119v2H0Z"/>
-                <path d="M0-86h118M0-51h118" stroke="var(--trim)" stroke-width="4" stroke-dasharray="2 3"/>
-                <path d="M1-84 14-72V-7H1Z" fill="var(--branch)" opacity=".3"/>
-                <use href="#bay" x="21"/><use href="#bay" x="46"/><use href="#bay" x="71"/><use href="#bay" x="96"/>
-                <path d="M111-80V-9M8-80V-9" stroke="var(--lit)" stroke-width="5"/>
+              <g id="entry">
+                <path d="M-28 204H28V225H-28Z" fill="var(--deep)"/>
+                <path d="M-24 216H24" stroke="var(--sky)" stroke-width="15" stroke-dasharray="6 2"/>
+                <path d="M-6 217H6" stroke="var(--lit)" stroke-width="14" stroke-dasharray="5 2"/>
+                <path d="M-34 201H34L29 206H-29Z" fill="var(--deep)"/>
+                <path d="M-35 201H35" stroke="var(--lit)" stroke-width="2"/>
+                <use href="#steps"/>
               </g>
-              <g id="column">
-                <path d="M-5 0l1-58H4L5 0Z" fill="url(#marble)" stroke="var(--trim)" stroke-width=".65"/>
-                <path d="M-2-57-3-1M1-57V0M3-57 4-1" stroke="var(--trim)" opacity=".56" stroke-width=".8"/>
-                <path d="M-8-64H8v3l-4 4H-4l-4-4ZM-8 4V1l3-3H5l3 3v3Z" fill="var(--lit)"/>
-                <path d="M-9-64H9M-6-58H6M-7 0H7M-9 4H9" stroke="var(--trim)" stroke-width="1.3"/>
+              <path id="icbc-floors" d="M-166 95 112 61 182 79M-166 107 112 76 182 92M-166 119 112 91 182 105M-166 131 112 106 182 118M-166 143 112 121 182 131M-166 155 112 136 182 144M-166 167 112 151 182 157M-166 179 112 166 182 170M-166 191 112 181 182 183M-166 203 112 196 182 196"/>
+              <path id="icbc-columns" d="M-163 79V204M-144 77V204M-123 74V204M-101 71V203M-78 68V203M-54 65V202M-29 61V201M-3 57V200M24 54V199M52 50V198M81 46V198M112 42V198M143 51V198M164 57V198"/>
+              <pattern id="abc-bays" width="11" height="10" patternUnits="userSpaceOnUse">
+                <path d="M0 1H11V5H0Z" fill="var(--deep)" opacity=".64"/>
+                <path d="M2 0V10M0 1H11" stroke="var(--sky)" stroke-width=".85"/>
+                <path d="M4 1V10" stroke="var(--deep)" stroke-width="2" opacity=".65"/>
+                <path d="M0 0H3V10H0Z" fill="var(--stone)"/>
+                <path d="M.5 0V10" stroke="var(--lit)" stroke-width="1.1"/>
+              </pattern>
+              <g id="abc-block">
+                <path d="M-49 27-33 16H4L0 188H-49Z" fill="url(#glass)"/>
+                <path d="M-49 27-33 16H4L0 188H-49Z" fill="url(#panes)"/>
+                <path d="M-38 28V183M-27 26V183M-16 24V183" stroke="var(--trim)" stroke-width="3.4"/>
+                <path d="M-16 11 0 0V189H-16Z" fill="var(--deep)"/>
+                <path d="M-16 11 0 0V189H-16Z" fill="url(#panes)"/>
+                <path d="M0 2H12V18H0ZM157 2H171V19H157Z" fill="var(--stone)"/>
+                <path d="M2 8H170" stroke="var(--trim)" stroke-width="14" stroke-dasharray="3 8"/>
+                <path d="M0 0H171V3H0Z" fill="var(--lit)"/>
+                <path d="M0 3H171M0 14H171" stroke="var(--trim)" stroke-width="2.5"/>
+                <path d="M1 16H181V190H1Z" fill="url(#glass)"/>
+                <path d="M1 16H181V190H1Z" fill="url(#panes)"/>
+                <path d="M0 22H178L0 123Z" fill="var(--lit)" opacity=".18"/>
+                <path d="M14 21H161V190H14Z" fill="url(#abc-bays)"/>
+                <path d="M15 25H159V184H15Z" fill="url(#lamps)"/>
+                <path d="M0 14V190M178 16V190M14 20V190M160 20V190" stroke="url(#marble)" stroke-width="3"/>
+                <path d="M0 162H178M0 174H178M0 187H180" stroke="var(--stone)" stroke-width="3"/>
+                <path d="M0 163H14V190H0ZM160 163H179V190H160Z" fill="var(--trim)"/>
+                <path d="M14 22H161" stroke="var(--deep)" stroke-width="7" opacity=".45" stroke-dasharray="8 3" stroke-dashoffset="-1.5"/>
+                <path d="M15 15H161" stroke="var(--lit)" stroke-width="15" stroke-dasharray="2.4 8.6"/>
+              </g>
+              <pattern id="boc-windows" width="36" height="20" patternUnits="userSpaceOnUse">
+                <path d="M1 1H8V9H1ZM10 1H17V9H10ZM19 1H26V9H19ZM28 1H35V9H28ZM1 11H8V19H1ZM10 11H17V19H10ZM19 11H26V19H19ZM28 11H35V19H28Z" fill="var(--deep)"/>
+                <path d="M2 3H8V9H2ZM11 3H17V9H11ZM29 3H35V9H29ZM2 13H8V19H2ZM20 13H26V19H20ZM29 13H35V19H29Z" fill="var(--jade)"/>
+                <path d="M20 3H26V9H20ZM11 13H17V19H11Z" fill="var(--window)"/>
+              </pattern>
+              <pattern id="boc-truss" width="21" height="22" patternUnits="userSpaceOnUse">
+                <path d="M0 0 21 22M21 0 0 22" fill="none" stroke="var(--stone)" stroke-width="2.2"/>
+              </pattern>
+              <g id="boc-wing">
+                <path d="M47 87 101 76H171L193 86V233H47Z" fill="var(--stone)"/>
+                <path d="M174 86 193 92V233H174Z" fill="var(--trim)"/>
+                <path d="M35 50 66 62V233H35Z" fill="url(#sunlit)"/>
+                <path d="M64 81 174 108V232H64Z" fill="var(--lit)"/>
+                <g transform="translate(65 104) skewY(9) scale(1 .91)">
+                  <path d="M0 0H108V70H0Z" fill="url(#boc-windows)"/>
+                </g>
+                <path d="M65 87 174 112V119L65 99Z" fill="var(--deep)"/>
+                <path d="M66 93 176 116" stroke="var(--lit)" stroke-width="15" stroke-dasharray="3 11"/>
+                <path d="M65 171 173 188V233H65Z" fill="url(#glass)"/>
+                <path d="M65 171 173 188V233H65Z" fill="url(#panes)"/>
+                <g transform="translate(66 172) skewY(8)">
+                  <path d="M0 0H107V22H0Z" fill="var(--deep)" opacity=".74"/>
+                  <path d="M0 0H107V22H0Z" fill="url(#boc-truss)" stroke="var(--stone)" stroke-width="2"/>
+                </g>
+                <path d="M36 51 66 62M65 80 174 107M64 171 174 187M64 196 174 211" stroke="var(--trim)" stroke-width="1.6"/>
+              </g>
+              <path id="boc-braces" d="M-35 72 35 119-35 166 0 190 35 166-35 119 35 72 0 50ZM0 28V192"/>
+              <pattern id="ccb-windows" width="40" height="36" patternUnits="userSpaceOnUse">
+                <path fill="var(--deep)" d="M0 0H6V6H0ZM10 0H16V6H10ZM20 0H26V6H20ZM30 0H36V6H30ZM0 12H6V18H0ZM10 12H16V18H10ZM20 12H26V18H20ZM30 12H36V18H30ZM0 24H6V30H0ZM10 24H16V30H10ZM20 24H26V30H20ZM30 24H36V30H30Z"/>
+                <path fill="var(--lamp)" d="M11 1H16V5H11ZM21 25H26V29H21Z"/>
+                <path d="M0 8H40M0 20H40M0 32H40" stroke="var(--sky)" stroke-width=".6" opacity=".6"/>
+              </pattern>
+              <g id="ccb-wing">
+                <path d="M26 38 79 67V80L104 73 155 98V233H26Z" fill="var(--frame)"/>
+                <path d="M79 80 104 73V119L79 107Z" fill="var(--deep)"/>
+                <g transform="translate(50 93) skewY(20)">
+                  <path d="M0 0H97V71H0ZM0-24H24V0H0ZM60-24H96V0H60Z" fill="url(#ccb-windows)"/>
+                </g>
+                <path d="M49 168 140 192V231H49Z" fill="var(--deep)"/>
+                <path d="M55 176 140 197V231H55Z" fill="url(#glass)"/>
+                <path d="M55 176 140 197V231H55Z" fill="url(#panes)"/>
+                <path d="M26 38 79 67V80L104 73 155 98M49 168 140 192" fill="none" stroke="var(--stone)" stroke-width="2"/>
+                <path d="M29 43V231M46 53V231M152 102V231" stroke="var(--stone)" stroke-width="1" opacity=".48"/>
+                <path d="M27 40V186" stroke="var(--lit)" stroke-width="4" stroke-dasharray="2 10"/>
+              </g>
+              <pattern id="bocom-fins" width="24" height="16" patternUnits="userSpaceOnUse">
+                <path d="M0 0V16M4 0V16M8 0V16M12 0V16M16 0V16M20 0V16" stroke="var(--deep)" stroke-width="1.1"/>
+                <path d="M0 3H24M0 11H24" stroke="var(--deep)" stroke-width="1.6"/>
+                <path d="M0 1.5H24M0 9.5H24" stroke="var(--lit)" stroke-width="1.8"/>
+                <path d="M9 5H11V8H9ZM17 13H19V16H17Z" fill="var(--lamp)"/>
+              </pattern>
+              <pattern id="psbc-frame" width="18" height="24" patternUnits="userSpaceOnUse">
+                <path d="M0 0H18V24H0Z" fill="var(--frame)"/>
+                <path d="M2 3H15V22H2Z" fill="url(#sunlit)"/>
+                <path d="M3 4H15V21H3Z" fill="var(--sky)"/>
+                <path d="M3 13H15M3 15H15M9 4V21" stroke="var(--jade)"/>
+                <path d="M4 5H14V11H4Z" fill="var(--lamp)"/>
+              </pattern>
+              <g id="psbc-block">
+                <path d="M126 0 174 32V190H126Z" fill="var(--deep)"/>
+                <path transform="translate(126 0) skewY(32) scale(.64 .86)" d="M0 0H72V167H0Z" fill="url(#psbc-frame)" opacity=".54"/>
+                <g transform="skewY(-9)">
+                  <path d="M0 20H126V180H0Z" fill="var(--frame)"/>
+                  <path d="M0 24H126V168H0Z" fill="url(#psbc-frame)"/>
+                  <path d="M36 9H78L88 20V170H36Z" fill="var(--deep)"/>
+                  <path d="M36 8H76V169H36Z" fill="url(#sunlit)"/>
+                  <path d="M36 8H76V169H36Z" fill="url(#panes)"/>
+                  <path d="M56 98V169" stroke="var(--jade)" stroke-width="39" stroke-dasharray="5 6"/>
+                  <path d="M36 8H76M36 8V167" stroke="var(--lit)" stroke-width="2"/>
+                </g>
+                <path d="M0 174 126 154V190H0Z" fill="var(--frame)"/>
+                <path d="M8 179 118 161V190H8Z" fill="url(#glass)"/>
+                <path d="M8 179 118 161V190H8Z" fill="url(#panes)"/>
               </g>
               <path id="leaf" d="M0 0Q-1-5-8-6Q-8-10-4-10L-1-12 0-8 2-12Q8-11 9-7Q3-5 0 0l1 4Z"/>
             </defs>
@@ -156,39 +272,133 @@
               <use href="#tree" transform="translate(719 230) scale(.88)"/>
             </g>
 
-            <!-- The dome, wings and central portico share a baseline. -->
-            <g transform="translate(495 233)">
-              <use href="#wing" x="70"/>
-              <use href="#wing" transform="scale(-1 1) translate(70)"/>
-              <path fill="var(--trim)" d="M-81-103H81v99H-81Z"/>
-              <path d="M0-207v22" stroke="var(--branch)" stroke-width="1.6"/>
-              <path fill="var(--roof)" d="M-6-186v-8l6-6 6 6v8Z"/>
-              <path d="M-48-128v-15Q-45-179-6-187H6Q45-179 48-143v15Z" fill="url(#bronze)"/>
-              <path d="M-36-139Q-36-172-5-186M-19-139Q-18-178-2-186M0-139v-47M19-139Q18-178 2-186M36-139Q36-172 5-186" fill="none" stroke="var(--lit)" opacity=".5" stroke-width="1.5"/>
-              <path d="M-50-142H50v36H-50Z" fill="url(#marble)"/>
-              <path d="M-53-142H53M-49-136H49" stroke="var(--trim)" stroke-width="3"/>
-              <path d="M-44-123H44" stroke="var(--window)" stroke-dasharray="6 7.67" stroke-width="15"/>
-              <path d="M-56-111H56" stroke="var(--roof)" stroke-width="4"/>
-              <path d="M-76-84H76v73H-76Z" fill="var(--portico)"/>
-              <path d="M-77-80H77v19L29-69H-77Z" fill="#3b2b24" opacity=".26"/>
-              <g fill="var(--window)">
-                <path d="M-61-13v-39a6 6 0 0 1 12 0v39Zm27 0v-39a6 6 0 0 1 12 0v39Zm56 0v-39a6 6 0 0 1 12 0v39Zm27 0v-39a6 6 0 0 1 12 0v39Z"/>
-                <path d="M-10-13v-37a10 10 0 0 1 20 0v37Z"/>
+            <g transform="translate(495 0)">
+              <!-- ICBC · Fuxingmen Inner Street, Beijing -->
+              <g class="hq active" data-name="中国工商银行" data-short="工商银行">
+                <path d="M-164 86 112 45 182 66V232H-164Z" fill="url(#glass)"/>
+                <path d="M-164 86 112 45V227H-164Z" fill="url(#panes)"/>
+                <path d="M-164 86-54 69-148 203H-164ZM-123 203 1 62 24 58-77 204Z" fill="var(--lit)" opacity=".28"/>
+                <path d="M112 45 182 66V224H112Z" fill="var(--deep)" opacity=".66"/>
+                <path d="M112 45 182 66V224H112Z" fill="url(#panes)"/>
+                <path d="M-164 88 112 48 182 67V224H-164Z" fill="url(#lamps)"/>
+                <path d="M-164 202 112 195 182 196V233H-164Z" fill="var(--stone)"/>
+                <path d="M112 195 182 196V233H112ZM-163 213 109 208V233H-163Z" fill="var(--trim)"/>
+                <path d="M-163 218 106 214V231H-163Z" fill="var(--deep)"/>
+                <path d="M-163 218 106 214V231H-163Z" fill="url(#panes)"/>
+                <use href="#icbc-floors" fill="none" stroke="var(--deep)" stroke-width="5"/>
+                <use href="#icbc-floors" fill="none" stroke="var(--stone)" stroke-width="2.7" y="-1.4"/>
+                <use href="#icbc-floors" fill="none" stroke="var(--lit)" y="-2.2"/>
+                <use href="#icbc-columns" stroke="var(--deep)" stroke-width="5" opacity=".65"/>
+                <use href="#icbc-columns" stroke="url(#marble)" stroke-width="3.1" x="-1"/>
+                <use href="#icbc-columns" stroke="var(--lit)" stroke-width="1.15" x="-2"/>
+                <path d="M-78 110Q-42 99-3 102V226H-78Z" fill="url(#atrium)" stroke="var(--deep)" stroke-width="3"/>
+                <path d="M-78 110Q-42 99-3 102V226H-78Z" fill="url(#panes)"/>
+                <path d="M-78 224V109Q-42 98-3 101V224M-78 139Q-43 131-3 133M-78 169Q-43 163-3 165M-78 199Q-43 195-3 197" stroke="var(--lit)" stroke-width="2.2" fill="none"/>
+                <path d="M-177 68 113 24Q132 42 180 54L166 64 112 48-163 86Z" fill="var(--deep)"/>
+                <path d="M-177 68 113 24Q122 34 132 37L114 41-168 80Z" fill="var(--frame)"/>
+                <path d="M-178 67 112 23Q139 34 160 35L180 54Q125 50 112 28L-176 71Z" fill="url(#sunlit)" stroke="var(--trim)" stroke-width="1"/>
+                <path d="M-176 69 112 25" stroke="var(--lit)" stroke-width="2"/>
+                <use href="#entry" x="-40"/>
+                <use href="#flag" x="15" y="232"/>
               </g>
-              <path d="M0-14v-44M-10-45H10M-61-42h12m15 0h12m44 0h12m15 0h12" stroke="var(--stone)"/>
-              <g transform="translate(0 -16)">
-                <use href="#column" x="-69"/><use href="#column" x="-42"/><use href="#column" x="-15"/>
-                <use href="#column" x="15"/><use href="#column" x="42"/><use href="#column" x="69"/>
+              <!-- ABC · Jianguomen Inner Street, Beijing -->
+              <g class="hq" data-name="中国农业银行" data-short="农业银行">
+                <use href="#abc-block" transform="translate(68 102) scale(.67 .69)"/>
+                <use href="#abc-block" transform="translate(-116 32) skewY(3)"/>
+                <path d="M-116 215 65 225V233H-116Z" fill="var(--trim)"/>
+                <path d="M-73 185-64 201M-59 185-51 201M-45 186-39 201M-21 187-28 201M-7 187-16 201M7 188-3 201" stroke="var(--lit)" stroke-width="1.6"/>
+                <path d="M-78 202-62 197H-3L11 202Z" fill="var(--sky)"/>
+                <use href="#entry" x="-33"/>
+                <use href="#flag" x="39" y="231"/>
+                <path d="M8 39V26M3 26H15M145 103V98H155" stroke="var(--trim)" stroke-width="1.5" fill="none"/>
               </g>
-              <path d="M-81-96H81v15H-81Z" fill="var(--stone)"/>
-              <path d="M-76-88H76" stroke="var(--trim)" stroke-width="5" stroke-dasharray="3 4"/>
-              <path d="M-90-96 0-128 90-96Z" fill="var(--lit)"/>
-              <path d="M-92-96 0-129 92-96" stroke="var(--roof)" fill="none" stroke-linejoin="round" stroke-width="3"/>
-              <path d="M-68-100 0-122 68-100Z" fill="var(--trim)"/>
-              <path d="M-12-111-42-103H-12M12-111 42-103H12" fill="var(--stone)"/>
-              <circle cy="-109" r="7" fill="var(--stone)" stroke="var(--lit)" stroke-width="1.5"/>
-              <path d="M-89-95H89M-81-82H81M-82-10H82M-86-6H86M-90-2H90" stroke="var(--lit)" stroke-width="3"/>
-              <path d="M-87-93H87M-82-80H82M-84-8H84M-88-4H88M-94 0H94" stroke="var(--trim)" stroke-width="1.5"/>
+              <!-- Bank of China · Fuxingmen Inner Street, Beijing -->
+              <g class="hq" data-name="中国银行" data-short="中国银行">
+                <use href="#boc-wing" transform="scale(-1 1)"/>
+                <use href="#boc-wing"/>
+                <path d="M35 50 66 62V81L174 108V76L193 86V233H35Z" fill="var(--trim)" opacity=".27"/>
+                <path d="M-35 48 0 26 35 48V232H-35Z" fill="url(#glass)" stroke="var(--trim)" stroke-width="2"/>
+                <path d="M-35 48 0 26V232H-35Z" fill="var(--deep)" opacity=".54"/>
+                <path d="M-35 48 0 26 35 48V232H-35Z" fill="url(#panes)"/>
+                <path d="M0 6V29" stroke="var(--frame)" stroke-width="1.6"/>
+                <path d="M0 18V29" stroke="var(--frame)" stroke-width="4"/>
+                <path d="M-35 48 0 26 35 48 0 37Z" fill="var(--jade)" stroke="var(--lit)" stroke-width="1.3"/>
+                <path d="M-33 97H33M-34 129H34M-34 146H34M-34 177H34" stroke="var(--lit)" stroke-width="3.6" opacity=".65"/>
+                <use href="#boc-braces" fill="none" stroke="var(--deep)" stroke-width="4"/>
+                <use href="#boc-braces" fill="none" stroke="var(--lit)" stroke-width="2.2"/>
+                <path d="M-32 218A32 32 0 0 1 32 218V228H-32Z" fill="url(#atrium)" stroke="var(--stone)" stroke-width="2"/>
+                <path d="M-32 218A32 32 0 0 1 32 218H-32Z" fill="url(#panes)"/>
+                <path d="M-32 218H32M-28 204H28M-18 218Q-19 195 0 186Q18 193 18 218M0 186V218" fill="none" stroke="var(--stone)" stroke-width="1.35"/>
+                <path d="M-20 225A20 15 0 0 1 20 225Z" fill="var(--deep)" stroke="var(--lit)" stroke-width="3"/>
+                <path d="M-3 216H3V225H-3Z" fill="var(--lit)"/>
+                <use href="#steps"/>
+              </g>
+              <!-- CCB · Financial Street, Beijing -->
+              <g class="hq" data-name="中国建设银行" data-short="建设银行">
+                <use href="#ccb-wing" transform="scale(-1 1)"/>
+                <path d="M-26 38-79 67V80L-104 73-155 98V233H-26Z" fill="var(--stone)" opacity=".28"/>
+                <use href="#ccb-wing"/>
+                <path d="M-26 38H26V233H-26Z" fill="url(#glass)"/>
+                <path d="M-26 38H26V233H-26Z" fill="url(#panes)"/>
+                <path d="M0 16V33" stroke="var(--frame)" stroke-width="2"/>
+                <path d="M-26 38 0 27 26 38V53H-26Z" fill="var(--lit)" stroke="var(--trim)" stroke-width="1.5"/>
+                <path d="M-26 38H26M-26 45H26M-19 53V38L0 27 19 38V53M-8 53V38L0 27 8 38V53M0 29V53" fill="none" stroke="var(--frame)" stroke-width="1.25"/>
+                <path d="M0 53V187" stroke="var(--deep)" opacity=".82" stroke-width="51" stroke-dasharray="5 7"/>
+                <path d="M0 77V170" stroke="var(--lit)" opacity=".88" stroke-width="38" stroke-dasharray="1.8 22.2"/>
+                <path d="M-23 54V202M23 54V202" stroke="var(--deep)" stroke-width="4"/>
+                <path d="M-16 55V201M16 55V201" stroke="var(--trim)" stroke-width="2"/>
+                <path d="M-26 201H26V229H-26Z" fill="var(--deep)"/>
+                <path d="M-20 218H20" stroke="var(--lit)" stroke-width="15" stroke-dasharray="6 2"/>
+                <path d="M-26 204H26M-26 207H26" stroke="var(--stone)" stroke-width="2"/>
+                <use href="#steps" transform="scale(.8 1)"/>
+                <use href="#flag" x="-60" y="231"/>
+              </g>
+              <!-- Bank of Communications · Lujiazui, Shanghai -->
+              <g class="hq" data-name="交通银行" data-short="交通银行">
+                <g opacity=".48" fill="url(#fog)">
+                  <path d="M-173 230V137H-159V124H-145V137H-137V230ZM-129 230V113L-116 97H-102V232ZM-91 230V158H-46V230ZM90 230V96H100V81H109V98H117V230ZM126 230V157L146 148V230Z"/>
+                </g>
+                <path d="M-69 60-4 9H12V209L-69 226Z" fill="url(#glass)"/>
+                <path d="M-69 60-4 9H12V208L-69 226Z" fill="url(#panes)"/>
+                <path d="M-19 64 12 9V217L-19 221Z" fill="var(--deep)" opacity=".72"/>
+                <path d="M-69 60-4 9H12L-19 64Z" fill="url(#atrium)"/>
+                <path d="M-69 60-4 9H12L-19 64Z" fill="url(#panes)" stroke="var(--lit)" stroke-width="2.4"/>
+                <path d="M-66 58-4 9H12L-18 63M-57 59-2 11M-26 62 9 11" fill="none" stroke="var(--deep)" stroke-width="1.6"/>
+                <path d="M-69 61-19 64 12 53V224L-69 228Z" fill="url(#glass)"/>
+                <path d="M-69 61-19 64V217L-69 220Z" fill="url(#bocom-fins)"/>
+                <path d="M-19 64 12 53V223L-19 218Z" fill="var(--deep)"/>
+                <path transform="translate(-19 64) skewY(-19)" d="M0 0H31V160H0Z" fill="url(#bocom-fins)" opacity=".72"/>
+                <path d="M-69 60-19 64 12 53M-19 64V220M-69 60V211" stroke="var(--stone)" stroke-width="2" fill="none"/>
+                <path d="M10 62 32 65 80 104V222H10Z" fill="url(#glass)"/>
+                <path d="M32 65 80 104 32 117Z" fill="url(#panes)" stroke="var(--stone)" stroke-width="2"/>
+                <path d="M10 62 32 65V221H10Z" fill="url(#sunlit)"/>
+                <path d="M10 62 32 65V221H10Z" fill="url(#panes)"/>
+                <path d="M0 63 10 62V228H0Z" fill="var(--deep)"/>
+                <path d="M5 66V219" stroke="var(--stone)" stroke-width="10" stroke-dasharray="1.5 6.5"/>
+                <path transform="translate(32 117) skewY(-15)" d="M0 0H48V112H0Z" fill="url(#bocom-fins)"/>
+                <path d="M33 116V218M78 104V219" stroke="var(--stone)" stroke-width="2.5"/>
+                <path d="M-110 207-68 202 0 212 79 201 109 208V233H-110Z" fill="url(#glass)" stroke="var(--stone)" stroke-width="2"/>
+                <path d="M-110 207-68 202 0 212 79 201 109 208V233H-110Z" fill="url(#panes)"/>
+                <path d="M-100 217H99M-100 225H99" stroke="var(--stone)" stroke-width="2.5"/>
+                <path d="M-34 225Q0 181 34 225Z" fill="url(#atrium)" stroke="var(--lit)" stroke-width="2.6"/>
+                <path d="M-25 225Q0 186 25 225M-12 225Q0 182 12 225M0 203V225" fill="none" stroke="var(--stone)" stroke-width="1.8"/>
+                <use href="#steps"/>
+              </g>
+              <!-- Postal Savings Bank of China · Financial Street, Beijing -->
+              <g class="hq" data-name="中国邮政储蓄银行" data-short="邮储银行">
+                <use href="#psbc-block" transform="translate(-168 85) scale(.85 .78)"/>
+                <use href="#psbc-block" transform="translate(-46 37) scale(1.07 1.03)"/>
+                <g transform="translate(14 47) skewY(-9)">
+                  <path d="M-12 0H12V3H-12ZM-8 5H8V7H-8Z" fill="#47866b"/>
+                  <text y="12" font-size="8.6" font-weight="600" fill="var(--deep)" letter-spacing=".1" writing-mode="vertical-rl">中国邮政储蓄银行</text>
+                </g>
+                <path d="M-20 210 47 204V226H-20Z" fill="var(--deep)"/>
+                <path d="M-20 210 47 204M-20 213 47 207" stroke="var(--stone)" stroke-width="2.2"/>
+                <path d="M-11 220H37" stroke="var(--sky)" stroke-width="10" stroke-dasharray="6 2"/>
+                <path d="M4 219H21" stroke="var(--lit)" stroke-width="12" stroke-dasharray="7 2"/>
+                <use href="#steps" x="11"/>
+                <use href="#flag" x="-43" y="230"/>
+              </g>
             </g>
             <g class="grove">
               <use href="#tree" transform="translate(195 235) scale(-.48 .43)"/>

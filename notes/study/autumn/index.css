@@ -41,14 +41,15 @@
   --distance: #897159;
   --branch: #70513e;
   --bark: #76452f;
-  --copper: #bd9661;
-  --patina: #728477;
-  --roof: #364e48;
-  --lit: #fff1cf;
-  --stone: #dec095;
-  --trim: #a07855;
-  --portico: #906748;
-  --window: #544b3d;
+  --sky: #bed0c6;
+  --jade: #6a8984;
+  --deep: #354f50;
+  --frame: #565a53;
+  --lit: #fff4d9;
+  --stone: #e0c59f;
+  --trim: #a28464;
+  --window: #577271;
+  --lamp: #ffdf993b;
   position: absolute;
   right: 0;
   bottom: 0;
@@ -59,17 +60,20 @@
   --distance: #b59670;
   --branch: #c2976f;
   --bark: #522e21;
-  --copper: #d39652;
-  --patina: #58746d;
-  --roof: #243c38;
-  --lit: #d8ac76;
-  --stone: #9d7756;
-  --trim: #4e372a;
-  --portico: #392f28;
-  --window: #ffcf7e;
+  --sky: #637c7c;
+  --jade: #3f5959;
+  --deep: #203638;
+  --frame: #464640;
+  --lit: #edc691;
+  --stone: #a48968;
+  --trim: #75614c;
+  --window: #f5bc79;
+  --lamp: #ffca7ecc;
 }
 [data-theme="dark"] .grove { filter: brightness(.8); }
 .panorama .paper-art {
+  position: relative;
+  container-type: inline-size;
   width: 100%;
   background: none;
   border-radius: 0;
@@ -77,7 +81,39 @@
 .panorama .motion-art {
   mask-image: linear-gradient(90deg, transparent, black 24% 87%, transparent);
 }
-.panorama .motion-toggle { bottom: auto; top: 12%; right: 0; }
+.panorama .motion-toggle { --cycle: 6s; bottom: auto; top: 12%; right: 0; }
+.hq { opacity: 0; transition: none; }
+.hq.active { opacity: 1; }
+.inscription {
+  position: absolute;
+  z-index: 1;
+  top: 17%;
+  left: 13%;
+  writing-mode: vertical-rl;
+  color: var(--secondary);
+  font: 550 clamp(.8rem, 2.16cqw, 1.1rem)/1.2 var(--display);
+  letter-spacing: .14em;
+}
+.bank-short { display: none; }
+.seal {
+  position: absolute;
+  left: -1.85em;
+  bottom: .2em;
+  padding: .15em;
+  font-size: .7em;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #fff0d6;
+  background: #aa452f;
+  border: 1px solid var(--paper);
+  outline: 1px solid #aa452f;
+  border-radius: .15em;
+}
+@container (max-width: 33rem) {
+  .inscription { top: 9%; font-size: clamp(.75rem, 3.35cqw, .92rem); }
+  .bank-name { display: none; }
+  .bank-short { display: inline; }
+}
 .drift {
   transform-box: fill-box;
   transform-origin: center;
@@ -132,6 +168,7 @@ g:nth-child(3) > .drift { fill: #bd6125; transform: rotate(31deg) scale(.66); }
 .open { width: 2rem; color: var(--tone); pointer-events: none; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .hq { transition: opacity .85s ease-in-out; }
   .synopsis a, .download, .open, .cover-copy svg {
     transition: transform .38s var(--ease), color .25s, background-color .25s;
   }
@@ -185,11 +222,11 @@ g:nth-child(3) > .drift { fill: #bd6125; transform: rotate(31deg) scale(.66); }
 }
 @media (max-width: 640px) {
   .inner-page { padding-top: .7rem; }
-  .autumn-cover { min-height: 0; padding-block: 0 29vw; }
+  .autumn-cover { min-height: 0; padding-block: 0 30vw; }
   .cover-copy nav { font-size: .85rem; }
   .cover-copy h1 { margin: .45rem 0 .7rem; }
   .cover-copy p { font-size: .84rem; gap: .45rem; }
   .panorama { width: 100%; }
-  .panorama .motion-toggle { top: -4.75rem; z-index: 1; }
+  .panorama .motion-toggle { top: -5rem; z-index: 1; }
   .panorama .motion-art { mask-image: linear-gradient(90deg, transparent, black 15% 89%, transparent); }
 }
